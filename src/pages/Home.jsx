@@ -4,7 +4,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowRight,
   ArrowUpRight,
-  CheckCircle2,
   Stethoscope,
   Coffee,
   Building2,
@@ -22,18 +21,17 @@ import {
   Monitor,
   Code2,
   Layers,
-  HeartHandshake,
 } from 'lucide-react';
 import { useLang } from '../context/LangContext';
 import { Reveal } from '../components/Reveal';
 import { AnimatedCounter } from '../components/AnimatedCounter';
+import { HeroCarousel } from '../components/HeroCarousel';
 import { AiEnablerSection } from '../components/AiEnablerSection';
 import { AndroidCmsSection } from '../components/AndroidCmsSection';
 import { SyncDisplaySection } from '../components/SyncDisplaySection';
 import { TrustedClientsStrip } from '../components/TrustedClientsStrip';
 import { CMS_PORTAL_URL } from '../data/showcaseData';
 import {
-  LIFESTYLE,
   VERTICAL_MARKETS,
   HUMAN_MOMENTS,
   EASE_WORKFLOWS,
@@ -78,190 +76,8 @@ export default function Home({ onZoom }) {
 
   return (
     <div>
-      {/* 1. HUMAN-CENTERED EDITORIAL HERO */}
-      <section
-        style={{
-          position: 'relative',
-          padding: '52px 0 64px',
-          background: 'var(--grad-soft-mesh), #ffffff',
-          borderBottom: '1px solid var(--border)',
-          overflow: 'hidden',
-        }}
-      >
-        <div className="container">
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'minmax(0, 1.02fr) minmax(0, 1.18fr)',
-              gap: 44,
-              alignItems: 'center',
-            }}
-            className="hero-human-grid"
-          >
-            {/* Copy */}
-            <div>
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4 }}
-                className="eyebrow teal"
-                style={{ marginBottom: 18 }}
-              >
-                <HeartHandshake size={14} /> {t.hero.badge}
-              </motion.div>
-
-              <motion.h1
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.05 }}
-                style={{
-                  fontSize: 'clamp(2.4rem, 4.4vw, 3.85rem)',
-                  fontWeight: 800,
-                  lineHeight: 1.08,
-                  marginBottom: 18,
-                }}
-              >
-                {t.hero.titleStart}{' '}
-                <span className="text-gradient">{t.hero.titleHighlight}</span>
-              </motion.h1>
-
-              <motion.p
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.12 }}
-                style={{
-                  fontSize: '1.08rem',
-                  color: 'var(--text-muted)',
-                  lineHeight: 1.68,
-                  marginBottom: 28,
-                  maxWidth: 540,
-                }}
-              >
-                {t.hero.subtitle}
-              </motion.p>
-
-              <motion.div
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: 0.18 }}
-                style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}
-              >
-                <a href="#verticals" className="btn btn-primary btn-lg">
-                  {t.hero.ctaPrimary} <ArrowRight size={17} />
-                </a>
-                <a href="#easy-cms" className="btn btn-secondary btn-lg">
-                  {t.hero.ctaSecondary}
-                </a>
-              </motion.div>
-
-              <motion.p
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.28 }}
-                style={{ marginTop: 20, fontSize: '0.84rem', color: 'var(--text-subtle)', fontWeight: 500 }}
-              >
-                {t.hero.trustLine}
-              </motion.p>
-            </div>
-
-            {/* Human-Interaction Photo Stack */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.97, y: 16 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.15 }}
-              style={{ position: 'relative' }}
-            >
-              <div
-                style={{
-                  borderRadius: 24,
-                  overflow: 'hidden',
-                  boxShadow: 'var(--shadow-lg)',
-                  border: '1px solid var(--border)',
-                  aspectRatio: '16 / 10',
-                  background: '#f1f5f9',
-                }}
-              >
-                <img
-                  src={LIFESTYLE.heroLobby}
-                  alt="Smiling patients and receptionist looking at a bright digital lobby screen"
-                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                />
-              </div>
-
-              {/* Floating Live Update Card */}
-              <div
-                className="float-slow hero-stat-card"
-                style={{
-                  position: 'absolute',
-                  left: -18,
-                  bottom: 20,
-                  background: 'rgba(255,255,255,0.96)',
-                  backdropFilter: 'blur(12px)',
-                  border: '1px solid var(--border)',
-                  borderRadius: 16,
-                  padding: '12px 16px',
-                  boxShadow: 'var(--shadow-md)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 12,
-                }}
-              >
-                <span
-                  style={{
-                    width: 36,
-                    height: 36,
-                    borderRadius: 10,
-                    background: '#dcfce7',
-                    color: '#15803d',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                  }}
-                >
-                  <CheckCircle2 size={18} />
-                </span>
-                <div>
-                  <div style={{ fontWeight: 700, fontSize: '0.86rem', color: 'var(--text-primary)' }}>
-                    {t.hero.floatStatTitle}
-                  </div>
-                  <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
-                    {t.hero.floatStatSub}
-                  </div>
-                </div>
-              </div>
-
-              {/* Floating Mini Live Tag */}
-              <div
-                className="float-delayed hero-live-tag"
-                style={{
-                  position: 'absolute',
-                  right: 16,
-                  top: 16,
-                  background: 'rgba(15, 23, 42, 0.80)',
-                  backdropFilter: 'blur(10px)',
-                  color: '#ffffff',
-                  borderRadius: 999,
-                  padding: '7px 14px',
-                  fontSize: '0.74rem',
-                  fontWeight: 700,
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: 7,
-                }}
-              >
-                <span className="live-dot" /> {t.hero.liveBadge}
-              </div>
-            </motion.div>
-          </div>
-        </div>
-
-        <style>{`
-          @media (max-width: 960px) {
-            .hero-human-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 32px !important; }
-            .hero-stat-card { position: static !important; margin-top: 14px; }
-          }
-        `}</style>
-      </section>
+      {/* 1. 12-SLIDE GENERAL + INDUSTRY HERO CAROUSEL */}
+      <HeroCarousel generalHeroImg="/lifestyle/hero_general_overview.webp" />
 
       {/* 1b. TRUSTED BY REAL ENTERPRISE CLIENTS */}
       <TrustedClientsStrip />
