@@ -31,19 +31,19 @@ export function Footer() {
           <div>
             <h4>{t.footer.product}</h4>
             <ul>
-              <li><Link to="/features">{t.nav.features}</Link></li>
-              <li><Link to="/services">{t.nav.services}</Link></li>
+              <li><Link to="/solutions">{t.nav.solutions}</Link></li>
               <li><Link to="/how-it-works">{t.nav.howItWorks}</Link></li>
               <li><Link to="/templates">{t.nav.templates}</Link></li>
               <li><Link to="/pricing">{t.nav.pricing}</Link></li>
+              <li><Link to="/services">{t.nav.services}</Link></li>
             </ul>
           </div>
 
           <div>
             <h4>{t.footer.ecosystem}</h4>
             <ul>
+              <li><Link to="/for-it">{t.nav.forIt}</Link></li>
               <li><Link to="/os-devices">{t.nav.players}</Link></li>
-              <li><Link to="/solutions">{t.nav.solutions}</Link></li>
               <li><Link to="/developers">{t.nav.developers}</Link></li>
               <li>
                 <a href={API_DOCS_URL} target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>

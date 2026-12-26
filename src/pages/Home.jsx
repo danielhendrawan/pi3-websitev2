@@ -1,235 +1,273 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowRight,
   ArrowUpRight,
   CheckCircle2,
-  Play,
-  Pause,
-  Sparkles,
-  Globe2,
-  ShieldCheck,
-  Monitor,
-  Layers,
-  Code2,
+  Stethoscope,
+  Coffee,
+  Building2,
+  ShoppingBag,
+  Landmark,
+  Compass,
   WifiOff,
-  Mic,
-  Eye,
+  ShieldCheck,
+  Globe2,
+  Sparkles,
+  FileSpreadsheet,
+  Palette,
+  LayoutTemplate,
+  Send,
+  Monitor,
+  Code2,
+  Layers,
+  HeartHandshake,
 } from 'lucide-react';
 import { useLang } from '../context/LangContext';
 import { Reveal } from '../components/Reveal';
 import { AnimatedCounter } from '../components/AnimatedCounter';
-import { DeviceFrame } from '../components/DeviceFrame';
-import { ArchitectureFlow } from '../components/ArchitectureFlow';
+import { CMS_PORTAL_URL } from '../data/showcaseData';
 import {
-  CMS_PORTAL_URL,
-  API_DOCS_URL,
-  LIFECYCLE_STEPS,
-  CORE_BENTO,
-  ADDON_SERVICES,
-  PLAYER_PLATFORMS,
-  HEALTHCARE_GALLERY,
-} from '../data/showcaseData';
+  LIFESTYLE,
+  VERTICAL_MARKETS,
+  HUMAN_MOMENTS,
+  EASE_WORKFLOWS,
+  LIVE_DEMOS,
+} from '../data/verticalsData';
+
+const VERTICAL_ICONS = { Stethoscope, Coffee, Building2, ShoppingBag, Landmark, Compass };
+const EASE_ICONS = { LayoutTemplate, Sparkles, Send };
 
 export default function Home({ onZoom }) {
   const { lang, t } = useLang();
+  const [verticalId, setVerticalId] = useState(VERTICAL_MARKETS[0].id);
+  const [easeMode, setEaseMode] = useState('sheets');
 
-  // Lifecycle interactive tour state
-  const [stepIdx, setStepIdx] = useState(0);
-  const [autoPlay, setAutoPlay] = useState(true);
+  const activeVertical = VERTICAL_MARKETS.find((v) => v.id === verticalId) || VERTICAL_MARKETS[0];
+  const activeEaseMode = t.ease.modes.find((m) => m.id === easeMode) || t.ease.modes[0];
 
-  useEffect(() => {
-    if (!autoPlay) return;
-    const id = setInterval(() => {
-      setStepIdx((prev) => (prev + 1) % LIFECYCLE_STEPS.length);
-    }, 5200);
-    return () => clearInterval(id);
-  }, [autoPlay]);
-
-  // Add-on Services explorer state
-  const [serviceId, setServiceId] = useState(ADDON_SERVICES[0].id);
-  const [serviceView, setServiceView] = useState('both'); // 'cms' | 'public' | 'both'
-  const activeService = ADDON_SERVICES.find((s) => s.id === serviceId) || ADDON_SERVICES[0];
-  const activeStep = LIFECYCLE_STEPS[stepIdx];
+  const easePreviewMap = {
+    sheets: {
+      img: '/showcase/35_menu_board_cms.webp',
+      alt: 'Google Sheets live menu & price sync',
+      badge: 'AUTO-SYNC',
+      icon: FileSpreadsheet,
+      color: '#0d9488',
+    },
+    canva: {
+      img: '/showcase/29_widget_editor.webp',
+      alt: 'Canva design import inside Pi3',
+      badge: 'CANVA READY',
+      icon: Palette,
+      color: '#4f46e5',
+    },
+    cms: {
+      img: '/showcase/18_canvas_designer_hc01.webp',
+      alt: 'Drag and drop layout studio',
+      badge: '3-CLICK PUBLISH',
+      icon: LayoutTemplate,
+      color: '#2563eb',
+    },
+  };
+  const easePreview = easePreviewMap[easeMode] || easePreviewMap.sheets;
 
   return (
     <div>
-      {/* 1. LIGHT / CLEAN ANIMATED HERO */}
+      {/* 1. HUMAN-CENTERED EDITORIAL HERO */}
       <section
-        className="bg-grid-pattern"
         style={{
           position: 'relative',
-          padding: '44px 0 72px',
+          padding: '52px 0 64px',
           background: 'var(--grad-soft-mesh), #ffffff',
           borderBottom: '1px solid var(--border)',
           overflow: 'hidden',
         }}
       >
         <div className="container">
-          <div style={{ textAlign: 'center', maxWidth: 880, margin: '0 auto 38px' }}>
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45 }}
-              className="eyebrow"
-              style={{ marginBottom: 22 }}
-            >
-              <Sparkles size={14} /> {t.hero.badge}
-            </motion.div>
-
-            <motion.h1
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.52, delay: 0.06 }}
-              style={{
-                fontSize: 'clamp(2.6rem, 5.4vw, 4.35rem)',
-                fontWeight: 800,
-                lineHeight: 1.07,
-                marginBottom: 20,
-              }}
-            >
-              {t.hero.titleStart}{' '}
-              <span className="text-gradient">{t.hero.titleHighlight}</span>
-            </motion.h1>
-
-            <motion.p
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.52, delay: 0.14 }}
-              style={{
-                fontSize: 'clamp(1.02rem, 1.5vw, 1.18rem)',
-                color: 'var(--text-muted)',
-                maxWidth: 740,
-                margin: '0 auto 30px',
-                lineHeight: 1.65,
-              }}
-            >
-              {t.hero.subtitle}
-            </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.48, delay: 0.22 }}
-              style={{ display: 'flex', justifyContent: 'center', gap: 12, flexWrap: 'wrap' }}
-            >
-              <Link to="/pricing" className="btn btn-primary btn-lg">
-                {t.hero.ctaPrimary} <ArrowRight size={17} />
-              </Link>
-              <Link to="/contact" className="btn btn-secondary btn-lg">
-                {t.hero.ctaQuote}
-              </Link>
-              <a
-                href={CMS_PORTAL_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-ghost btn-lg"
-              >
-                {t.hero.ctaSecondary} <ArrowUpRight size={16} />
-              </a>
-            </motion.div>
-
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.35 }}
-              style={{ marginTop: 18, fontSize: '0.84rem', color: 'var(--text-subtle)', fontWeight: 500 }}
-            >
-              {t.hero.trustLine}
-            </motion.p>
-          </div>
-
-          {/* Floating 3-Device Showcase Stack */}
-          <motion.div
-            initial={{ opacity: 0, y: 26 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.28 }}
-            style={{ position: 'relative', maxWidth: 1080, margin: '0 auto', paddingBottom: 30 }}
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'minmax(0, 1.02fr) minmax(0, 1.18fr)',
+              gap: 44,
+              alignItems: 'center',
+            }}
+            className="hero-human-grid"
           >
-            {/* Main Desktop Frame: Canvas Designer */}
-            <div style={{ maxWidth: '88%', margin: '0 auto' }}>
-              <DeviceFrame
-                type="desktop"
-                src="/showcase/18_canvas_designer_hc01.webp"
-                alt="Pi3 Canvas Designer — Panelo Medical Center HC-01"
-                url="pi3.panelo.co/canvas/hc-01"
-                badge={t.hero.cmsBadge}
-                onZoom={onZoom}
-                priority
-              />
+            {/* Copy */}
+            <div>
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4 }}
+                className="eyebrow teal"
+                style={{ marginBottom: 18 }}
+              >
+                <HeartHandshake size={14} /> {t.hero.badge}
+              </motion.div>
+
+              <motion.h1
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.05 }}
+                style={{
+                  fontSize: 'clamp(2.4rem, 4.4vw, 3.85rem)',
+                  fontWeight: 800,
+                  lineHeight: 1.08,
+                  marginBottom: 18,
+                }}
+              >
+                {t.hero.titleStart}{' '}
+                <span className="text-gradient">{t.hero.titleHighlight}</span>
+              </motion.h1>
+
+              <motion.p
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.12 }}
+                style={{
+                  fontSize: '1.08rem',
+                  color: 'var(--text-muted)',
+                  lineHeight: 1.68,
+                  marginBottom: 28,
+                  maxWidth: 540,
+                }}
+              >
+                {t.hero.subtitle}
+              </motion.p>
+
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.18 }}
+                style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}
+              >
+                <a href="#verticals" className="btn btn-primary btn-lg">
+                  {t.hero.ctaPrimary} <ArrowRight size={17} />
+                </a>
+                <a href="#easy-cms" className="btn btn-secondary btn-lg">
+                  {t.hero.ctaSecondary}
+                </a>
+              </motion.div>
+
+              <motion.p
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.28 }}
+                style={{ marginTop: 20, fontSize: '0.84rem', color: 'var(--text-subtle)', fontWeight: 500 }}
+              >
+                {t.hero.trustLine}
+              </motion.p>
             </div>
 
-            {/* Floating Left TV Player */}
-            <div
-              className="float-slow hero-float-tv"
-              style={{
-                position: 'absolute',
-                left: '-1%',
-                bottom: '4px',
-                width: '34%',
-                minWidth: 210,
-                maxWidth: 340,
-                zIndex: 4,
-              }}
+            {/* Human-Interaction Photo Stack */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.97, y: 16 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.15 }}
+              style={{ position: 'relative' }}
             >
-              <DeviceFrame
-                type="tv"
-                src="/showcase/60_player_live_healthcare.webp"
-                alt="Pi3 Live Healthcare Player Output"
-                badge={t.hero.liveBadge}
-                onZoom={onZoom}
-                priority
-              />
-            </div>
+              <div
+                style={{
+                  borderRadius: 24,
+                  overflow: 'hidden',
+                  boxShadow: 'var(--shadow-lg)',
+                  border: '1px solid var(--border)',
+                  aspectRatio: '16 / 10',
+                  background: '#f1f5f9',
+                }}
+              >
+                <img
+                  src={LIFESTYLE.heroLobby}
+                  alt="Smiling patients and receptionist looking at a bright digital lobby screen"
+                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                />
+              </div>
 
-            {/* Floating Right Phone QR Menu */}
-            <div
-              className="float-delayed hero-float-phone"
-              style={{
-                position: 'absolute',
-                right: '1%',
-                bottom: '0px',
-                width: '16.5%',
-                minWidth: 120,
-                maxWidth: 168,
-                zIndex: 5,
-              }}
-            >
-              <DeviceFrame
-                type="phone"
-                src="/showcase/36_menu_board_public_mobile.webp"
-                alt="Pi3 Mobile QR Menu Board"
-                onZoom={onZoom}
-                priority
-              />
-            </div>
-          </motion.div>
+              {/* Floating Live Update Card */}
+              <div
+                className="float-slow hero-stat-card"
+                style={{
+                  position: 'absolute',
+                  left: -18,
+                  bottom: 20,
+                  background: 'rgba(255,255,255,0.96)',
+                  backdropFilter: 'blur(12px)',
+                  border: '1px solid var(--border)',
+                  borderRadius: 16,
+                  padding: '12px 16px',
+                  boxShadow: 'var(--shadow-md)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 12,
+                }}
+              >
+                <span
+                  style={{
+                    width: 36,
+                    height: 36,
+                    borderRadius: 10,
+                    background: '#dcfce7',
+                    color: '#15803d',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
+                  <CheckCircle2 size={18} />
+                </span>
+                <div>
+                  <div style={{ fontWeight: 700, fontSize: '0.86rem', color: 'var(--text-primary)' }}>
+                    {t.hero.floatStatTitle}
+                  </div>
+                  <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                    {t.hero.floatStatSub}
+                  </div>
+                </div>
+              </div>
+
+              {/* Floating Mini Live Tag */}
+              <div
+                className="float-delayed hero-live-tag"
+                style={{
+                  position: 'absolute',
+                  right: 16,
+                  top: 16,
+                  background: 'rgba(15, 23, 42, 0.80)',
+                  backdropFilter: 'blur(10px)',
+                  color: '#ffffff',
+                  borderRadius: 999,
+                  padding: '7px 14px',
+                  fontSize: '0.74rem',
+                  fontWeight: 700,
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 7,
+                }}
+              >
+                <span className="live-dot" /> {t.hero.liveBadge}
+              </div>
+            </motion.div>
+          </div>
         </div>
 
         <style>{`
-          @media (max-width: 768px) {
-            .hero-float-tv { position: static !important; width: 100% !important; max-width: 100% !important; margin-top: 16px; }
-            .hero-float-phone { display: none !important; }
+          @media (max-width: 960px) {
+            .hero-human-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 32px !important; }
+            .hero-stat-card { position: static !important; margin-top: 14px; }
           }
         `}</style>
       </section>
 
-      {/* 2. ANIMATED KPI STRIP */}
+      {/* 2. OUTCOME KPI STRIP */}
       <section className="section-sm section-white">
         <div className="container">
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(185px, 1fr))',
-              gap: 20,
-            }}
-          >
+          <div className="grid-4" style={{ gap: 18 }}>
             {t.kpis.map((item, i) => (
-              <Reveal key={item.label} delay={i * 0.06}>
+              <Reveal key={item.label} delay={i * 0.05}>
                 <div
                   style={{
-                    padding: '22px 20px',
+                    padding: '22px 18px',
                     borderRadius: 16,
                     background: '#f8fafc',
                     border: '1px solid var(--border)',
@@ -252,7 +290,7 @@ export default function Home({ onZoom }) {
                   <div style={{ fontWeight: 700, fontSize: '0.94rem', color: 'var(--text-primary)' }}>
                     {item.label}
                   </div>
-                  <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: 4 }}>
+                  <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: 4 }}>
                     {item.sub}
                   </div>
                 </div>
@@ -262,661 +300,627 @@ export default function Home({ onZoom }) {
         </div>
       </section>
 
-      {/* 3. ANIMATED ARCHITECTURE FLOW */}
-      <section className="section section-subtle">
+      {/* 3. INTERACTIVE VERTICAL MARKET SELECTOR (HUMAN + OUTCOME FIRST) */}
+      <section id="verticals" className="section section-subtle">
         <div className="container">
           <Reveal className="section-head">
-            <span className="eyebrow teal">{t.arch.eyebrow}</span>
-            <h2>{t.arch.title}</h2>
-            <p>{t.arch.subtitle}</p>
-          </Reveal>
-          <Reveal delay={0.08}>
-            <ArchitectureFlow />
-          </Reveal>
-        </div>
-      </section>
-
-      {/* 4. INTERACTIVE 6-STEP LIFECYCLE TOUR */}
-      <section className="section section-white">
-        <div className="container">
-          <Reveal className="section-head">
-            <span className="eyebrow">{t.lifecycle.eyebrow}</span>
-            <h2>{t.lifecycle.title}</h2>
-            <p>{t.lifecycle.subtitle}</p>
+            <span className="eyebrow">{t.verticals.eyebrow}</span>
+            <h2>{t.verticals.title}</h2>
+            <p>{t.verticals.subtitle}</p>
           </Reveal>
 
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'minmax(280px, 380px) minmax(0, 1fr)',
-              gap: 32,
-              alignItems: 'center',
-            }}
-            className="lifecycle-grid"
-          >
-            {/* Step List */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
-                <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-                  Step {activeStep.step} / 06
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setAutoPlay((v) => !v)}
-                  className="btn btn-secondary btn-sm"
-                  style={{ padding: '5px 12px', fontSize: '0.76rem' }}
-                >
-                  {autoPlay ? <Pause size={12} /> : <Play size={12} />}
-                  {autoPlay ? t.lifecycle.autoPlay : t.lifecycle.paused}
-                </button>
-              </div>
-
-              {LIFECYCLE_STEPS.map((st, idx) => {
-                const isActive = idx === stepIdx;
-                return (
-                  <button
-                    key={st.id}
-                    type="button"
-                    onClick={() => {
-                      setStepIdx(idx);
-                      setAutoPlay(false);
-                    }}
-                    style={{
-                      textAlign: 'left',
-                      padding: '14px 16px',
-                      borderRadius: 14,
-                      border: `1px solid ${isActive ? 'var(--blue-500)' : 'var(--border)'}`,
-                      background: isActive ? '#eff6ff' : '#ffffff',
-                      cursor: 'pointer',
-                      position: 'relative',
-                      overflow: 'hidden',
-                      transition: 'all 0.2s ease',
-                    }}
-                  >
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                        <span
-                          style={{
-                            fontFamily: 'var(--font-mono)',
-                            fontSize: '0.76rem',
-                            fontWeight: 700,
-                            padding: '3px 8px',
-                            borderRadius: 6,
-                            background: isActive ? '#2563eb' : '#f1f5f9',
-                            color: isActive ? '#ffffff' : '#64748b',
-                          }}
-                        >
-                          {st.step}
-                        </span>
-                        <span style={{ fontWeight: 700, fontSize: '0.94rem', color: 'var(--text-primary)' }}>
-                          {st.title[lang] || st.title.en}
-                        </span>
-                      </div>
-                    </div>
-                    {isActive && (
-                      <p style={{ fontSize: '0.84rem', color: '#475569', marginTop: 8, lineHeight: 1.55 }}>
-                        {st.desc[lang] || st.desc.en}
-                      </p>
-                    )}
-                    {isActive && autoPlay && (
-                      <div
-                        key={`prog-${stepIdx}`}
-                        style={{
-                          position: 'absolute',
-                          left: 0,
-                          bottom: 0,
-                          height: 3,
-                          background: 'var(--grad-brand)',
-                          animation: 'progressFill 5.2s linear forwards',
-                        }}
-                      />
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Active Screenshot Frame */}
-            <div>
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeStep.id}
-                  initial={{ opacity: 0, y: 12, scale: 0.985 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: -10, scale: 0.985 }}
-                  transition={{ duration: 0.32 }}
-                >
-                  <DeviceFrame
-                    type="desktop"
-                    src={activeStep.img}
-                    alt={activeStep.title[lang] || activeStep.title.en}
-                    url={activeStep.url}
-                    badge={activeStep.tag}
-                    onZoom={onZoom}
-                  />
-                </motion.div>
-              </AnimatePresence>
-            </div>
-          </div>
-
-          <style>{`
-            @media (max-width: 960px) {
-              .lifecycle-grid { grid-template-columns: minmax(0, 1fr) !important; }
-            }
-          `}</style>
-        </div>
-      </section>
-
-      {/* 5. CORE SIGNAGE BENTO GRID */}
-      <section className="section section-tinted">
-        <div className="container">
-          <Reveal className="section-head">
-            <span className="eyebrow indigo">{t.bento.eyebrow}</span>
-            <h2>{t.bento.title}</h2>
-            <p>{t.bento.subtitle}</p>
-          </Reveal>
-
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
-              gap: 20,
-            }}
-            className="bento-grid"
-          >
-            {CORE_BENTO.map((item, i) => (
-              <Reveal
-                key={item.id}
-                delay={i * 0.04}
-                className={item.span === 'wide' ? 'bento-wide' : ''}
-              >
-                <div
-                  className="card"
-                  style={{
-                    height: '100%',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    overflow: 'hidden',
-                  }}
-                >
-                  <div
-                    className="zoomable-wrap"
-                    onClick={() => onZoom({ src: item.img, alt: item.title[lang] || item.title.en })}
-                    style={{
-                      background: '#f1f5f9',
-                      borderBottom: '1px solid var(--border)',
-                      aspectRatio: item.span === 'wide' ? '16 / 9' : '16 / 10',
-                      cursor: 'zoom-in',
-                    }}
-                  >
-                    <img
-                      src={item.img}
-                      alt={item.title[lang] || item.title.en}
-                      loading="lazy"
-                      className="zoomable-img"
-                      style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top' }}
-                    />
-                  </div>
-                  <div style={{ padding: '20px 22px', flex: 1 }}>
-                    <span className={`badge badge-${item.badgeColor}`} style={{ marginBottom: 10 }}>
-                      {item.badge}
-                    </span>
-                    <h3 style={{ fontSize: '1.12rem', fontWeight: 700, marginBottom: 8 }}>
-                      {item.title[lang] || item.title.en}
-                    </h3>
-                    <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', lineHeight: 1.58 }}>
-                      {item.desc[lang] || item.desc.en}
-                    </p>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-
-          <div style={{ textAlign: 'center', marginTop: 38 }}>
-            <Link to="/features" className="btn btn-secondary btn-lg">
-              {t.bento.exploreAll} <ArrowRight size={16} />
-            </Link>
-          </div>
-
-          <style>{`
-            .bento-wide { grid-column: span 2; }
-            @media (max-width: 1024px) {
-              .bento-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-              .bento-wide { grid-column: span 2; }
-            }
-            @media (max-width: 680px) {
-              .bento-grid { grid-template-columns: minmax(0, 1fr) !important; }
-              .bento-wide { grid-column: span 1; }
-            }
-          `}</style>
-        </div>
-      </section>
-
-      {/* 6. INTERACTIVE 9 ADD-ON SERVICES EXPLORER */}
-      <section className="section section-white">
-        <div className="container">
-          <Reveal className="section-head">
-            <span className="eyebrow teal">{t.services.eyebrow}</span>
-            <h2>{t.services.title}</h2>
-            <p>{t.services.subtitle}</p>
-          </Reveal>
-
-          {/* Animated Service Selector Pills */}
+          {/* 6 Vertical Tabs */}
           <div
             style={{
               display: 'flex',
               flexWrap: 'wrap',
               justifyContent: 'center',
-              gap: 8,
+              gap: 10,
               marginBottom: 32,
             }}
           >
-            {ADDON_SERVICES.map((svc) => {
-              const active = svc.id === serviceId;
+            {VERTICAL_MARKETS.map((v) => {
+              const Icon = VERTICAL_ICONS[v.icon] || Building2;
+              const active = v.id === verticalId;
               return (
                 <button
-                  key={svc.id}
+                  key={v.id}
                   type="button"
-                  onClick={() => {
-                    setServiceId(svc.id);
-                    setServiceView('both');
-                  }}
+                  onClick={() => setVerticalId(v.id)}
                   style={{
-                    padding: '9px 16px',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 8,
+                    padding: '10px 18px',
                     borderRadius: 999,
-                    border: `1px solid ${active ? svc.color : 'var(--border)'}`,
-                    background: active ? svc.color : '#ffffff',
+                    border: `1.5px solid ${active ? v.color : 'var(--border)'}`,
+                    background: active ? v.color : '#ffffff',
                     color: active ? '#ffffff' : 'var(--text-secondary)',
                     fontWeight: 600,
-                    fontSize: '0.84rem',
+                    fontSize: '0.88rem',
                     cursor: 'pointer',
-                    boxShadow: active ? `0 8px 20px ${svc.color}33` : 'var(--shadow-xs)',
+                    boxShadow: active ? `0 10px 24px ${v.color}30` : 'var(--shadow-xs)',
                     transition: 'all 0.2s ease',
                   }}
                 >
-                  {svc.name}
+                  <Icon size={16} />
+                  {v.label[lang] || v.label.en}
                 </button>
               );
             })}
           </div>
 
-          {/* Active Service Showcase Card */}
+          {/* Active Vertical Story Card */}
           <AnimatePresence mode="wait">
             <motion.div
-              key={activeService.id}
+              key={activeVertical.id}
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.28 }}
               className="card"
               style={{
-                padding: '32px',
-                background: 'linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)',
+                padding: 'clamp(22px, 3vw, 36px)',
+                background: '#ffffff',
                 border: '1px solid var(--border-strong)',
               }}
             >
               <div
                 style={{
-                  display: 'flex',
-                  alignItems: 'flex-start',
-                  justifyContent: 'space-between',
-                  flexWrap: 'wrap',
-                  gap: 20,
-                  marginBottom: 24,
+                  display: 'grid',
+                  gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1.08fr)',
+                  gap: 32,
+                  alignItems: 'center',
                 }}
+                className="vertical-split"
               >
-                <div style={{ maxWidth: 640 }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10, flexWrap: 'wrap' }}>
-                    <span
-                      style={{
-                        padding: '4px 10px',
-                        borderRadius: 999,
-                        fontSize: '0.72rem',
-                        fontWeight: 700,
-                        background: `${activeService.color}18`,
-                        color: activeService.color,
-                      }}
-                    >
-                      {activeService.category[lang] || activeService.category.en}
-                    </span>
-                    <span className="badge badge-slate">{activeService.badge}</span>
-                  </div>
-                  <h3 style={{ fontSize: '1.8rem', fontWeight: 800, marginBottom: 10 }}>
-                    {activeService.name}
-                  </h3>
-                  <p style={{ fontSize: '0.98rem', color: 'var(--text-muted)', lineHeight: 1.65 }}>
-                    {activeService.summary[lang] || activeService.summary.en}
-                  </p>
-                </div>
-
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 10, alignItems: 'flex-end' }}>
-                  <div
-                    style={{
-                      display: 'inline-flex',
-                      background: '#f1f5f9',
-                      padding: 3,
-                      borderRadius: 999,
-                      border: '1px solid #e2e8f0',
-                    }}
-                  >
-                    {[
-                      { k: 'both', l: 'Side-by-Side' },
-                      { k: 'cms', l: t.services.adminTab },
-                      { k: 'public', l: t.services.publicTab },
-                    ].map((opt) => (
-                      <button
-                        key={opt.k}
-                        type="button"
-                        onClick={() => setServiceView(opt.k)}
-                        style={{
-                          border: 'none',
-                          background: serviceView === opt.k ? '#ffffff' : 'transparent',
-                          color: serviceView === opt.k ? 'var(--text-primary)' : 'var(--text-muted)',
-                          padding: '6px 12px',
-                          borderRadius: 999,
-                          fontSize: '0.76rem',
-                          fontWeight: 600,
-                          cursor: 'pointer',
-                          boxShadow: serviceView === opt.k ? 'var(--shadow-xs)' : 'none',
-                        }}
-                      >
-                        {opt.l}
-                      </button>
-                    ))}
-                  </div>
-                  <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                    {activeService.liveUrl && (
-                      <a
-                        href={activeService.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn btn-secondary btn-sm"
-                      >
-                        {activeService.id === 'open-api' ? t.services.apiDocs : t.services.liveDemo} <ArrowUpRight size={14} />
-                      </a>
-                    )}
-                    <Link to="/contact" className="btn btn-primary btn-sm">
-                      {t.hero.ctaQuote}
-                    </Link>
-                  </div>
-                </div>
-              </div>
-
-              {/* Highlight Chips */}
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginBottom: 24 }}>
-                {activeService.highlights.map((h) => (
+                {/* Story Text */}
+                <div>
                   <span
-                    key={h}
                     style={{
                       display: 'inline-flex',
                       alignItems: 'center',
                       gap: 6,
-                      fontSize: '0.82rem',
-                      color: 'var(--text-secondary)',
-                      background: '#ffffff',
-                      border: '1px solid var(--border)',
-                      padding: '6px 12px',
+                      padding: '5px 12px',
                       borderRadius: 999,
-                      fontWeight: 500,
+                      fontSize: '0.75rem',
+                      fontWeight: 700,
+                      background: activeVertical.accentBg,
+                      color: activeVertical.color,
+                      marginBottom: 14,
                     }}
                   >
-                    <CheckCircle2 size={14} style={{ color: activeService.color }} /> {h}
+                    {activeVertical.label[lang] || activeVertical.label.en}
                   </span>
-                ))}
-              </div>
 
-              {/* Dual Device Showcase */}
-              <div
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns:
-                    serviceView === 'both'
-                      ? activeService.publicFrame === 'phone'
-                        ? 'minmax(0, 1fr) 230px'
-                        : 'repeat(2, minmax(0, 1fr))'
-                      : 'minmax(0, 1fr)',
-                  gap: 24,
-                  alignItems: 'center',
-                }}
-                className="service-frames-grid"
-              >
-                {(serviceView === 'both' || serviceView === 'cms') && (
-                  <DeviceFrame
-                    type="desktop"
-                    src={activeService.cmsImg}
-                    alt={`${activeService.name} — CMS Admin`}
-                    url={`pi3.panelo.co/services/${activeService.id}`}
-                    badge="CMS ADMIN"
-                    onZoom={onZoom}
-                  />
-                )}
-                {(serviceView === 'both' || serviceView === 'public') && (
-                  <div style={{ maxWidth: activeService.publicFrame === 'phone' ? 240 : '100%', margin: '0 auto', width: '100%' }}>
-                    <DeviceFrame
-                      type={activeService.publicFrame}
-                      src={activeService.publicImg}
-                      alt={`${activeService.name} — Live View`}
-                      url={activeService.liveUrl ? activeService.liveUrl.replace('https://', '') : 'kiosk.pi3.panelo.co'}
-                      badge="LIVE VIEW"
-                      onZoom={onZoom}
+                  <h3 style={{ fontSize: 'clamp(1.55rem, 2.5vw, 2.1rem)', fontWeight: 800, marginBottom: 18, lineHeight: 1.18 }}>
+                    {activeVertical.headline[lang] || activeVertical.headline.en}
+                  </h3>
+
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 14, marginBottom: 22 }}>
+                    <div style={{ padding: '12px 16px', borderRadius: 12, background: '#f8fafc', borderLeft: `3px solid ${activeVertical.color}` }}>
+                      <div style={{ fontSize: '0.72rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em', color: 'var(--text-muted)', marginBottom: 3 }}>
+                        {t.verticals.painLabel}
+                      </div>
+                      <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+                        {activeVertical.pain[lang] || activeVertical.pain.en}
+                      </p>
+                    </div>
+
+                    <div style={{ padding: '0 4px' }}>
+                      <div style={{ fontSize: '0.72rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em', color: activeVertical.color, marginBottom: 4 }}>
+                        {t.verticals.solutionLabel}
+                      </div>
+                      <p style={{ fontSize: '0.95rem', color: 'var(--text-primary)', lineHeight: 1.62 }}>
+                        {activeVertical.solution[lang] || activeVertical.solution.en}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Plain Outcomes */}
+                  <div className="grid-3" style={{ gap: 10, marginBottom: 24 }}>
+                    {activeVertical.outcomes.map((out) => (
+                      <div
+                        key={out.label.en}
+                        style={{
+                          padding: '12px 10px',
+                          borderRadius: 12,
+                          background: activeVertical.accentBg,
+                          textAlign: 'center',
+                        }}
+                      >
+                        <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: '1.15rem', color: activeVertical.color }}>
+                          {out.value}
+                        </div>
+                        <div style={{ fontSize: '0.74rem', color: 'var(--text-secondary)', fontWeight: 500, lineHeight: 1.35, marginTop: 2 }}>
+                          {out.label[lang] || out.label.en}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+                    {activeVertical.liveDemoUrl.startsWith('https://www.') ? (
+                      <Link to="/templates" className="btn btn-primary">
+                        {activeVertical.liveDemoLabel[lang] || activeVertical.liveDemoLabel.en} <ArrowRight size={15} />
+                      </Link>
+                    ) : (
+                      <a href={activeVertical.liveDemoUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+                        {activeVertical.liveDemoLabel[lang] || activeVertical.liveDemoLabel.en} <ArrowUpRight size={15} />
+                      </a>
+                    )}
+                    {activeVertical.extraDemoUrl && (
+                      <a href={activeVertical.extraDemoUrl} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
+                        {activeVertical.extraDemoLabel[lang] || activeVertical.extraDemoLabel.en} <ArrowUpRight size={14} />
+                      </a>
+                    )}
+                  </div>
+                </div>
+
+                {/* Human Interaction Photo + Live Screen PiP */}
+                <div style={{ position: 'relative' }}>
+                  <div
+                    className="zoomable-wrap"
+                    onClick={() => onZoom({ src: activeVertical.photo, alt: activeVertical.headline[lang] || activeVertical.headline.en })}
+                    style={{
+                      borderRadius: 20,
+                      overflow: 'hidden',
+                      border: '1px solid var(--border)',
+                      boxShadow: 'var(--shadow-md)',
+                      aspectRatio: '16 / 10',
+                      cursor: 'zoom-in',
+                    }}
+                  >
+                    <img
+                      src={activeVertical.photo}
+                      alt={activeVertical.label[lang] || activeVertical.label.en}
+                      className="zoomable-img"
+                      style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                     />
                   </div>
-                )}
+
+                  {/* Real Pi3 Screen Picture-in-Picture */}
+                  <div
+                    className="vertical-pip zoomable-wrap"
+                    onClick={() => onZoom({ src: activeVertical.liveScreenImg, alt: `${activeVertical.label.en} — Live Pi3 Screen` })}
+                    style={{
+                      position: 'absolute',
+                      right: 14,
+                      bottom: -18,
+                      width: '40%',
+                      minWidth: 165,
+                      borderRadius: 12,
+                      overflow: 'hidden',
+                      background: '#0f172a',
+                      padding: 4,
+                      boxShadow: 'var(--shadow-lg)',
+                      border: '2px solid #ffffff',
+                      cursor: 'zoom-in',
+                    }}
+                  >
+                    <img
+                      src={activeVertical.liveScreenImg}
+                      alt={`${activeVertical.label.en} real screen`}
+                      style={{ width: '100%', height: 'auto', borderRadius: 8, display: 'block' }}
+                    />
+                    <span
+                      style={{
+                        position: 'absolute',
+                        top: 8,
+                        left: 8,
+                        background: 'rgba(15,23,42,0.78)',
+                        color: '#fff',
+                        fontSize: '0.62rem',
+                        fontWeight: 700,
+                        padding: '2px 7px',
+                        borderRadius: 999,
+                      }}
+                    >
+                      REAL SCREEN
+                    </span>
+                  </div>
+                </div>
               </div>
             </motion.div>
           </AnimatePresence>
 
-          <div style={{ textAlign: 'center', marginTop: 32, display: 'flex', justifyContent: 'center', gap: 12, flexWrap: 'wrap' }}>
-            <Link to="/services" className="btn btn-secondary btn-lg">
-              {t.services.viewAll} <ArrowRight size={16} />
-            </Link>
-            <a href={API_DOCS_URL} target="_blank" rel="noopener noreferrer" className="btn btn-ghost btn-lg">
-              <Code2 size={16} /> {t.services.apiDocs} <ArrowUpRight size={15} />
-            </a>
-          </div>
-
           <style>{`
-            @media (max-width: 900px) {
-              .service-frames-grid { grid-template-columns: minmax(0, 1fr) !important; }
+            @media (max-width: 960px) {
+              .vertical-split { grid-template-columns: minmax(0, 1fr) !important; }
+              .vertical-pip { display: none !important; }
             }
           `}</style>
         </div>
       </section>
 
-      {/* 7. MODULAR LICENSING, MENU MANAGER & MULTI-LANGUAGE */}
-      <section className="section section-subtle">
+      {/* 4. REAL PEOPLE, REAL MOMENTS GALLERY */}
+      <section className="section section-white">
         <div className="container">
           <Reveal className="section-head">
-            <span className="eyebrow">{t.licensing.eyebrow}</span>
-            <h2>{t.licensing.title}</h2>
-            <p>{t.licensing.subtitle}</p>
+            <span className="eyebrow teal">{t.moments.eyebrow}</span>
+            <h2>{t.moments.title}</h2>
+            <p>{t.moments.subtitle}</p>
           </Reveal>
 
-          <div className="grid-3">
-            {[
-              {
-                icon: ShieldCheck,
-                color: '#2563eb',
-                title: 'Add-On Store & Service Licenses',
-                desc: 'Enable or disable each service per tenant. Unsubscribed modules disappear cleanly from every user sidebar.',
-                img: '/showcase/30_addon_store.webp',
-              },
-              {
-                icon: Layers,
-                color: '#0d9488',
-                title: 'Dynamic Menu Manager & Roles',
-                desc: 'Super Admins reorder navigation menus, assign Creator / Manager roles, and require approval before publishing.',
-                img: '/showcase/57_settings_menu_manager.webp',
-              },
-              {
-                icon: Globe2,
-                color: '#4f46e5',
-                title: 'Live EN / ID / ZH Language Admin',
-                desc: 'Translate UI labels, API docs, and multi-region screens dynamically with built-in Language Manager.',
-                img: '/showcase/58_settings_language_manager.webp',
-              },
-            ].map((card, i) => {
-              const Icon = card.icon;
+          <div className="grid-4" style={{ gap: 18 }}>
+            {HUMAN_MOMENTS.map((m, i) => (
+              <Reveal key={m.caption.en} delay={i * 0.04}>
+                <div
+                  className="card zoomable-wrap"
+                  onClick={() => onZoom({ src: m.img, alt: `${m.vertical} — ${m.caption[lang] || m.caption.en}` })}
+                  style={{ overflow: 'hidden', height: '100%', display: 'flex', flexDirection: 'column', cursor: 'zoom-in' }}
+                >
+                  <div style={{ aspectRatio: '4 / 3', overflow: 'hidden', position: 'relative' }}>
+                    <img
+                      src={m.img}
+                      alt={m.caption[lang] || m.caption.en}
+                      loading="lazy"
+                      className="zoomable-img"
+                      style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                    />
+                    <span
+                      style={{
+                        position: 'absolute',
+                        top: 10,
+                        left: 10,
+                        background: 'rgba(255,255,255,0.92)',
+                        color: m.color,
+                        fontSize: '0.7rem',
+                        fontWeight: 700,
+                        padding: '3px 10px',
+                        borderRadius: 999,
+                        backdropFilter: 'blur(6px)',
+                      }}
+                    >
+                      {m.vertical}
+                    </span>
+                  </div>
+                  <p style={{ padding: '14px 16px', fontSize: '0.86rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+                    {m.caption[lang] || m.caption.en}
+                  </p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 5. EFFORTLESS CONTENT MANAGEMENT */}
+      <section id="easy-cms" className="section section-tinted">
+        <div className="container">
+          <Reveal className="section-head">
+            <span className="eyebrow indigo">{t.ease.eyebrow}</span>
+            <h2>{t.ease.title}</h2>
+            <p>{t.ease.subtitle}</p>
+          </Reveal>
+
+          {/* Interactive Tool Switcher */}
+          <div className="card" style={{ padding: 'clamp(22px, 3vw, 34px)', marginBottom: 32 }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 16, marginBottom: 22 }}>
+              <span style={{ fontWeight: 700, fontSize: '0.92rem', color: 'var(--text-secondary)' }}>
+                {t.ease.toggleLabel}
+              </span>
+              <div style={{ display: 'inline-flex', background: '#f1f5f9', padding: 4, borderRadius: 999, border: '1px solid var(--border)', flexWrap: 'wrap' }}>
+                {t.ease.modes.map((m) => (
+                  <button
+                    key={m.id}
+                    type="button"
+                    onClick={() => setEaseMode(m.id)}
+                    style={{
+                      border: 'none',
+                      padding: '8px 16px',
+                      borderRadius: 999,
+                      fontSize: '0.84rem',
+                      fontWeight: 600,
+                      cursor: 'pointer',
+                      background: easeMode === m.id ? '#ffffff' : 'transparent',
+                      color: easeMode === m.id ? 'var(--blue-700)' : 'var(--text-muted)',
+                      boxShadow: easeMode === m.id ? 'var(--shadow-xs)' : 'none',
+                      transition: 'all 0.2s ease',
+                    }}
+                  >
+                    {m.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={easeMode}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.24 }}
+                className="grid-2"
+                style={{ gap: 28, alignItems: 'center' }}
+              >
+                <div>
+                  <span
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: 6,
+                      padding: '4px 12px',
+                      borderRadius: 999,
+                      fontSize: '0.73rem',
+                      fontWeight: 700,
+                      background: `${easePreview.color}16`,
+                      color: easePreview.color,
+                      marginBottom: 12,
+                    }}
+                  >
+                    <easePreview.icon size={14} /> {easePreview.badge}
+                  </span>
+                  <h3 style={{ fontSize: '1.55rem', fontWeight: 800, marginBottom: 12 }}>
+                    {activeEaseMode.label}
+                  </h3>
+                  <p style={{ fontSize: '1rem', color: 'var(--text-muted)', lineHeight: 1.65, marginBottom: 22 }}>
+                    {activeEaseMode.caption}
+                  </p>
+                  <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+                    <Link to="/how-it-works" className="btn btn-primary btn-sm">
+                      {t.ease.cta} <ArrowRight size={15} />
+                    </Link>
+                    <a href={CMS_PORTAL_URL} target="_blank" rel="noopener noreferrer" className="btn btn-secondary btn-sm">
+                      Try CMS Portal <ArrowUpRight size={14} />
+                    </a>
+                  </div>
+                </div>
+                <div
+                  className="zoomable-wrap"
+                  onClick={() => onZoom({ src: easePreview.img, alt: easePreview.alt })}
+                  style={{ borderRadius: 16, overflow: 'hidden', border: '1px solid var(--border)', boxShadow: 'var(--shadow-md)', cursor: 'zoom-in', aspectRatio: '16 / 10' }}
+                >
+                  <img src={easePreview.img} alt={easePreview.alt} className="zoomable-img" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top' }} />
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          {/* 3-Step Visual Simplicity */}
+          <div className="grid-3" style={{ gap: 20 }}>
+            {EASE_WORKFLOWS.map((step, i) => {
+              const Icon = EASE_ICONS[step.icon] || Sparkles;
               return (
-                <Reveal key={card.title} delay={i * 0.06}>
+                <Reveal key={step.id} delay={i * 0.05}>
                   <div className="card" style={{ overflow: 'hidden', height: '100%', display: 'flex', flexDirection: 'column' }}>
                     <div
                       className="zoomable-wrap"
-                      onClick={() => onZoom({ src: card.img, alt: card.title })}
+                      onClick={() => onZoom({ src: step.img, alt: step.title[lang] || step.title.en })}
                       style={{ aspectRatio: '16 / 10', borderBottom: '1px solid var(--border)', cursor: 'zoom-in' }}
                     >
-                      <img src={card.img} alt={card.title} loading="lazy" className="zoomable-img" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top' }} />
+                      <img src={step.img} alt={step.title[lang] || step.title.en} loading="lazy" className="zoomable-img" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top' }} />
                     </div>
-                    <div style={{ padding: 22 }}>
-                      <div style={{ width: 38, height: 38, borderRadius: 10, background: `${card.color}14`, color: card.color, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', marginBottom: 12 }}>
-                        <Icon size={19} />
+                    <div style={{ padding: 20 }}>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 }}>
+                        <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.78rem', fontWeight: 700, color: '#2563eb' }}>
+                          STEP {step.step}
+                        </span>
+                        <span className="badge badge-teal">{step.badge[lang] || step.badge.en}</span>
                       </div>
-                      <h3 style={{ fontSize: '1.12rem', fontWeight: 700, marginBottom: 8 }}>{card.title}</h3>
-                      <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', lineHeight: 1.58 }}>{card.desc}</p>
+                      <h3 style={{ fontSize: '1.1rem', fontWeight: 700, marginBottom: 6, display: 'flex', alignItems: 'center', gap: 7 }}>
+                        <Icon size={17} color="#2563eb" />
+                        {step.title[lang] || step.title.en}
+                      </h3>
+                      <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', lineHeight: 1.58 }}>
+                        {step.desc[lang] || step.desc.en}
+                      </p>
                     </div>
                   </div>
                 </Reveal>
               );
             })}
           </div>
-
-          <div style={{ textAlign: 'center', marginTop: 34, display: 'flex', justifyContent: 'center', gap: 12, flexWrap: 'wrap' }}>
-            <Link to="/pricing" className="btn btn-primary">{t.licensing.ctaStore} <ArrowRight size={15} /></Link>
-            <Link to="/contact" className="btn btn-secondary">{t.licensing.ctaQuote}</Link>
-          </div>
         </div>
       </section>
 
-      {/* 8. MULTI-OS PLAYERS ECOSYSTEM */}
+      {/* 6. PEACE OF MIND (JARGON-FREE RELIABILITY) */}
       <section className="section section-white">
         <div className="container">
           <Reveal className="section-head">
-            <span className="eyebrow teal">{t.players.eyebrow}</span>
-            <h2>{t.players.title}</h2>
-            <p>{t.players.subtitle}</p>
+            <span className="eyebrow teal">{t.reliability.eyebrow}</span>
+            <h2>{t.reliability.title}</h2>
           </Reveal>
-
-          <div className="grid-4" style={{ gap: 16 }}>
-            {PLAYER_PLATFORMS.slice(0, 8).map((pl, i) => (
-              <Reveal key={pl.name} delay={i * 0.04}>
-                <div className="card" style={{ padding: '20px', height: '100%', display: 'flex', flexDirection: 'column', gap: 10 }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 }}>
-                    <span style={{ width: 34, height: 34, borderRadius: 9, background: '#eff6ff', color: '#2563eb', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
-                      <Monitor size={17} />
+          <div className="grid-3" style={{ gap: 22 }}>
+            {[
+              { icon: WifiOff, color: '#0d9488' },
+              { icon: ShieldCheck, color: '#2563eb' },
+              { icon: Globe2, color: '#4f46e5' },
+            ].map((meta, i) => {
+              const Icon = meta.icon;
+              const item = t.reliability.items[i];
+              return (
+                <Reveal key={item.title} delay={i * 0.05}>
+                  <div className="card" style={{ padding: 28, height: '100%' }}>
+                    <span
+                      style={{
+                        width: 44,
+                        height: 44,
+                        borderRadius: 12,
+                        background: `${meta.color}16`,
+                        color: meta.color,
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        marginBottom: 14,
+                      }}
+                    >
+                      <Icon size={22} />
                     </span>
-                    <span className={`badge ${pl.status === 'Production' ? 'badge-green' : 'badge-blue'}`}>
-                      {pl.status}
-                    </span>
+                    <h3 style={{ fontSize: '1.18rem', fontWeight: 700, marginBottom: 8 }}>{item.title}</h3>
+                    <p style={{ fontSize: '0.92rem', color: 'var(--text-muted)', lineHeight: 1.62 }}>{item.desc}</p>
                   </div>
-                  <div>
-                    <h3 style={{ fontSize: '1.02rem', fontWeight: 700 }}>{pl.name}</h3>
-                    <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)', marginTop: 2 }}>
-                      {pl.runtime}
-                    </div>
-                  </div>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 'auto', paddingTop: 6 }}>
-                    {pl.offline && (
-                      <span className="badge badge-teal"><WifiOff size={10} /> Offline</span>
-                    )}
-                    {pl.voice && (
-                      <span className="badge badge-indigo"><Mic size={10} /> TTS</span>
-                    )}
-                    {pl.faV2 && (
-                      <span className="badge badge-blue"><Eye size={10} /> FA v2</span>
-                    )}
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-
-          <div style={{ textAlign: 'center', marginTop: 32 }}>
-            <Link to="/os-devices" className="btn btn-secondary btn-lg">
-              {t.players.cta} <ArrowRight size={16} />
-            </Link>
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* 9. FEATURED CASE STUDY: PANELO MEDICAL CENTER */}
-      <section className="section section-tinted">
+      {/* 7. LIVE INTERACTIVE PROOF (TRY IT YOURSELF) */}
+      <section id="live-demos" className="section section-subtle">
         <div className="container">
           <Reveal className="section-head">
-            <span className="eyebrow">{t.caseStudy.eyebrow}</span>
-            <h2>{t.caseStudy.title}</h2>
-            <p>{t.caseStudy.subtitle}</p>
+            <span className="eyebrow">{t.demos.eyebrow}</span>
+            <h2>{t.demos.title}</h2>
+            <p>{t.demos.subtitle}</p>
           </Reveal>
 
-          <div className="grid-4" style={{ marginBottom: 32 }}>
-            {t.caseStudy.stats.map((st) => (
-              <div key={st.v} className="card" style={{ padding: '20px', textAlign: 'center' }}>
-                <div className="text-gradient" style={{ fontFamily: 'var(--font-display)', fontSize: '2.1rem', fontWeight: 800 }}>
-                  {st.k}
-                </div>
-                <div style={{ fontSize: '0.84rem', color: 'var(--text-muted)', fontWeight: 600, marginTop: 4 }}>
-                  {st.v}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="grid-3" style={{ gap: 18 }}>
-            {HEALTHCARE_GALLERY.slice(0, 6).map((item, i) => (
-              <Reveal key={item.title} delay={i * 0.05}>
-                <div
-                  className="card zoomable-wrap"
-                  onClick={() => onZoom({ src: item.img, alt: item.title })}
-                  style={{ overflow: 'hidden', cursor: 'zoom-in' }}
+          <div className="grid-3" style={{ gap: 22 }}>
+            {LIVE_DEMOS.map((demo, i) => (
+              <Reveal key={demo.title} delay={i * 0.04}>
+                <a
+                  href={demo.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="card"
+                  style={{ overflow: 'hidden', height: '100%', display: 'flex', flexDirection: 'column', textDecoration: 'none' }}
                 >
-                  <div style={{ aspectRatio: '16 / 10', overflow: 'hidden' }}>
+                  <div style={{ aspectRatio: '16 / 10', overflow: 'hidden', position: 'relative' }}>
                     <img
-                      src={item.img}
-                      alt={item.title}
+                      src={demo.photo}
+                      alt={demo.title}
                       loading="lazy"
                       className="zoomable-img"
-                      style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top' }}
+                      style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                     />
+                    <span
+                      style={{
+                        position: 'absolute',
+                        top: 12,
+                        right: 12,
+                        background: 'rgba(15,23,42,0.8)',
+                        color: '#fff',
+                        fontSize: '0.68rem',
+                        fontWeight: 700,
+                        padding: '4px 10px',
+                        borderRadius: 999,
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: 5,
+                      }}
+                    >
+                      <span className="live-dot" style={{ width: 6, height: 6 }} /> LIVE
+                    </span>
                   </div>
-                  <div style={{ padding: '12px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderTop: '1px solid var(--border)' }}>
-                    <span style={{ fontWeight: 600, fontSize: '0.88rem', color: 'var(--text-primary)' }}>{item.title}</span>
-                    <span className="badge badge-blue">{item.tag}</span>
+                  <div style={{ padding: 20, flex: 1, display: 'flex', flexDirection: 'column' }}>
+                    <span style={{ fontSize: '0.73rem', fontWeight: 700, color: demo.color, marginBottom: 4 }}>
+                      {demo.vertical}
+                    </span>
+                    <h3 style={{ fontSize: '1.12rem', fontWeight: 700, marginBottom: 6 }}>{demo.title}</h3>
+                    <p style={{ fontSize: '0.86rem', color: 'var(--text-muted)', lineHeight: 1.55, marginBottom: 14 }}>
+                      {demo.desc[lang] || demo.desc.en}
+                    </p>
+                    <span style={{ marginTop: 'auto', fontSize: '0.84rem', fontWeight: 600, color: demo.color, display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                      {t.demos.cta} <ArrowUpRight size={15} />
+                    </span>
                   </div>
+                </a>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 8. START SMALL, GROW WHENEVER */}
+      <section className="section section-white">
+        <div className="container">
+          <Reveal className="section-head">
+            <span className="eyebrow">{t.growth.eyebrow}</span>
+            <h2>{t.growth.title}</h2>
+            <p>{t.growth.subtitle}</p>
+          </Reveal>
+
+          <div className="grid-3" style={{ gap: 22, marginBottom: 32 }}>
+            {t.growth.steps.map((st, i) => (
+              <Reveal key={st.n} delay={i * 0.05}>
+                <div className="card" style={{ padding: 26, height: '100%', textAlign: 'center', background: '#f8fafc' }}>
+                  <div
+                    style={{
+                      width: 44,
+                      height: 44,
+                      borderRadius: '50%',
+                      background: 'var(--grad-brand)',
+                      color: '#fff',
+                      fontWeight: 800,
+                      fontSize: '1.15rem',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      marginBottom: 14,
+                    }}
+                  >
+                    {st.n}
+                  </div>
+                  <h3 style={{ fontSize: '1.15rem', fontWeight: 700, marginBottom: 6 }}>{st.t}</h3>
+                  <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', lineHeight: 1.55 }}>{st.d}</p>
                 </div>
               </Reveal>
             ))}
           </div>
 
-          <div style={{ textAlign: 'center', marginTop: 34, display: 'flex', justifyContent: 'center', gap: 12, flexWrap: 'wrap' }}>
-            <Link to="/solutions" className="btn btn-primary btn-lg">
-              {t.caseStudy.ctaPrimary} <ArrowRight size={16} />
-            </Link>
-            <Link to="/templates" className="btn btn-secondary btn-lg">
-              View All Templates
-            </Link>
+          <div style={{ textAlign: 'center', display: 'flex', justifyContent: 'center', gap: 12, flexWrap: 'wrap' }}>
+            <Link to="/pricing" className="btn btn-primary btn-lg">{t.growth.ctaStore} <ArrowRight size={16} /></Link>
+            <Link to="/contact" className="btn btn-secondary btn-lg">{t.growth.ctaQuote}</Link>
           </div>
         </div>
       </section>
 
-      {/* 10. FINAL CLEAN CTA */}
+      {/* 9. COMPACT IT & DEVELOPERS BAND */}
+      <section className="section-sm section-subtle">
+        <div className="container">
+          <div
+            className="card"
+            style={{
+              padding: '28px 32px',
+              background: '#ffffff',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              flexWrap: 'wrap',
+              gap: 20,
+            }}
+          >
+            <div style={{ maxWidth: 640 }}>
+              <span className="badge badge-indigo" style={{ marginBottom: 10 }}>{t.itBand.eyebrow}</span>
+              <h3 style={{ fontSize: '1.35rem', fontWeight: 700, marginBottom: 6 }}>{t.itBand.title}</h3>
+              <p style={{ fontSize: '0.92rem', color: 'var(--text-muted)', lineHeight: 1.58 }}>{t.itBand.subtitle}</p>
+            </div>
+            <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+              <Link to="/os-devices" className="btn btn-secondary btn-sm">
+                <Monitor size={15} /> {t.itBand.ctaPlayers}
+              </Link>
+              <Link to="/developers" className="btn btn-secondary btn-sm">
+                <Code2 size={15} /> {t.itBand.ctaApi}
+              </Link>
+              <Link to="/for-it" className="btn btn-ghost btn-sm">
+                <Layers size={15} /> {t.itBand.ctaArch} <ArrowRight size={14} />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 10. WARM FINAL CTA */}
       <section className="section section-white">
         <div className="container">
           <Reveal>
             <div
               style={{
                 borderRadius: 28,
-                padding: 'clamp(36px, 6vw, 68px)',
-                background: 'linear-gradient(135deg, #eff6ff 0%, #f0fdfa 52%, #eef2ff 100%)',
+                padding: 'clamp(36px, 6vw, 64px)',
+                background: 'linear-gradient(135deg, #eff6ff 0%, #f0fdfa 55%, #eef2ff 100%)',
                 border: '1px solid #bfdbfe',
                 textAlign: 'center',
                 boxShadow: 'var(--shadow-md)',
               }}
             >
               <span className="eyebrow" style={{ background: '#ffffff' }}>{t.cta.eyebrow}</span>
-              <h2 style={{ fontSize: 'clamp(2rem, 3.8vw, 3rem)', fontWeight: 800, marginBottom: 16 }}>
+              <h2 style={{ fontSize: 'clamp(1.9rem, 3.6vw, 2.85rem)', fontWeight: 800, marginBottom: 14 }}>
                 {t.cta.title}
               </h2>
-              <p style={{ fontSize: '1.05rem', color: 'var(--text-secondary)', maxWidth: 660, margin: '0 auto 30px' }}>
+              <p style={{ fontSize: '1.03rem', color: 'var(--text-secondary)', maxWidth: 640, margin: '0 auto 28px' }}>
                 {t.cta.subtitle}
               </p>
               <div style={{ display: 'flex', justifyContent: 'center', gap: 12, flexWrap: 'wrap' }}>

@@ -1,0 +1,456 @@
+// User-need & vertical-market centric data powering www.pi3.panelo.co
+// Pairs editorial human-interaction lifestyle photography with verified live Pi3 demo screens.
+
+export const LIFESTYLE = {
+  heroLobby: '/lifestyle/hero_hospital_lobby.webp',
+  hcWayfinding: '/lifestyle/healthcare_wayfinding_kiosk.webp',
+  hcQueue: '/lifestyle/healthcare_queue_lounge.webp',
+  cafeSelfOrder: '/lifestyle/cafe_self_order_kiosk.webp',
+  cafeQrMenu: '/lifestyle/cafe_qr_menu.webp',
+  corpRoomPanel: '/lifestyle/corporate_room_panel.webp',
+  retailEsl: '/lifestyle/retail_pharmacy_esl.webp',
+  hotelFx: '/lifestyle/hotel_fx_lobby.webp',
+  mallDirectory: '/lifestyle/mall_campus_directory.webp',
+  cmsManager: '/lifestyle/ease_cms_manager.webp',
+};
+
+export const VERTICAL_MARKETS = [
+  {
+    id: 'healthcare',
+    color: '#0d9488',
+    accentBg: '#f0fdfa',
+    icon: 'Stethoscope',
+    label: { en: 'Healthcare', id: 'Kesehatan & RS', zh: '医疗与医院' },
+    headline: {
+      en: 'Help patients arrive calm — not confused or tired of waiting.',
+      id: 'Bantu pasien datang dengan tenang — tanpa bingung arah atau lelah menunggu.',
+      zh: '让患者从容就医——告别迷路与焦虑等待。',
+    },
+    pain: {
+      en: 'Patients repeatedly ask reception for room directions, crowd pharmacy counters, and miss their queue number.',
+      id: 'Pasien berulang kali menanyakan arah poli, menumpuk di antrian farmasi, dan terlewat panggilan nomor.',
+      zh: '患者反复询问诊室路线、药房窗口拥挤，且容易错过叫号。',
+    },
+    solution: {
+      en: 'Guide visitors step-by-step with touchscreen maps, call queue numbers clearly with voice, display doctor schedules, and keep pharmacy prices up to date in one place.',
+      id: 'Arahkan pengunjung langkah demi langkah lewat peta layar sentuh, panggil antrian jelas dengan suara, tampilkan jadwal dokter, dan kelola label harga farmasi dari satu layar.',
+      zh: '通过触控导览清晰指路、语音清晰叫号、同步医生排班并统一更新药房价签。',
+    },
+    moment: {
+      en: 'A family checks the clinic waiting screen calmly while a visitor taps the hallway map to find the elevator.',
+      id: 'Keluarga duduk tenang melihat nomor antrian sementara pengunjung lain mengetuk peta untuk menemukan lift.',
+      zh: '家属安心关注候诊屏，访客轻点导览机即可找到无障碍电梯。',
+    },
+    outcomes: [
+      { value: '↓', label: { en: 'Fewer front-desk direction questions', id: 'Pertanyaan arah di resepsionis turun', zh: '前台问路压力大幅减少' } },
+      { value: '✓', label: { en: 'Wheelchair-friendly routes included', id: 'Rute ramah kursi roda otomatis', zh: '自带无障碍电梯路线' } },
+      { value: '24/7', label: { en: 'Updates in seconds by clinic staff', id: 'Dikelola staf klinik dalam hitungan detik', zh: '医护人员数秒即可更新' } },
+    ],
+    photo: LIFESTYLE.hcWayfinding,
+    secondaryPhoto: LIFESTYLE.hcQueue,
+    liveScreenImg: '/showcase/49_wayfinding_kiosk_hero.webp',
+    liveDemoUrl: 'https://pi3.panelo.co/?wayfinding=PMC-HOSPITAL',
+    liveDemoLabel: { en: 'Try Hospital Wayfinding', id: 'Coba Wayfinding RS', zh: '体验医院导览' },
+    extraDemoUrl: 'https://pi3.panelo.co/?queue=PMC-OPD',
+    extraDemoLabel: { en: 'Try Queue Register', id: 'Coba Daftar Antrian', zh: '体验门诊取号' },
+  },
+  {
+    id: 'fnb',
+    color: '#d97706',
+    accentBg: '#fffbeb',
+    icon: 'Coffee',
+    label: { en: 'F&B & Café', id: 'F&B & Kafe', zh: '餐饮与咖啡' },
+    headline: {
+      en: 'Keep lines moving and update today’s menu before the lunch rush.',
+      id: 'Antrian lebih cepat dan menu harian siap berubah sebelum jam makan siang.',
+      zh: '加快点餐效率，午高峰前几秒钟更新当日菜单。',
+    },
+    pain: {
+      en: 'Printing new menu boards is slow and expensive, sold-out dishes still get ordered, and cashiers get bottlenecked during peak hours.',
+      id: 'Cetak ulang menu papan lama dan mahal, menu habis tetap terpesan, dan kasir kewalahan saat jam ramai.',
+      zh: '反复印刷菜单成本高，售罄菜品仍被点单，高峰期收银排长队。',
+    },
+    solution: {
+      en: 'Let guests scan a QR menu at their table or order directly at a kiosk. Orders flow straight to your kitchen screen while sold-out items update instantly from Google Sheets.',
+      id: 'Biarkan tamu scan menu QR di meja atau pesan di kiosk mandiri. Pesanan langsung masuk ke layar dapur dan menu habis otomatis tertutup dari Google Sheets.',
+      zh: '支持餐桌扫码看菜单或自助机点餐，订单直达厨房屏，售罄商品秒级同步。',
+    },
+    moment: {
+      en: 'Customers tap their favorite lunch bowl on a bright kiosk while baristas prepare drinks without missing a ticket.',
+      id: 'Pelanggan memilih menu di kiosk terang sementara barista fokus menyiapkan minuman tanpa kehilangan pesanan.',
+      zh: '顾客在明亮的自助机轻松下单，咖啡师从容备餐不漏单。',
+    },
+    outcomes: [
+      { value: '0', label: { en: 'Re-printing costs when prices change', id: 'Tanpa biaya cetak ulang saat harga berubah', zh: '调价零印刷成本' } },
+      { value: '1×', label: { en: 'Edit menu once for TV, QR & kiosk', id: 'Edit sekali, berubah di TV, QR & kiosk', zh: '一次修改同步大屏/扫码/终端' } },
+      { value: '↑', label: { en: 'Smoother rush-hour ordering & pickup', id: 'Alur pesan & ambil lebih lancar', zh: '高峰出餐取餐更有序' } },
+    ],
+    photo: LIFESTYLE.cafeSelfOrder,
+    secondaryPhoto: LIFESTYLE.cafeQrMenu,
+    liveScreenImg: '/showcase/44_self_order_kiosk.webp',
+    liveDemoUrl: 'https://pi3.panelo.co/?selfOrder=PMC-CAFE',
+    liveDemoLabel: { en: 'Try Self-Order Kiosk', id: 'Coba Kiosk Self-Order', zh: '体验自助点餐' },
+    extraDemoUrl: 'https://pi3.panelo.co/?menu=PMC-CAFE',
+    extraDemoLabel: { en: 'Open QR Café Menu', id: 'Buka Menu QR Kafe', zh: '打开手机菜单' },
+  },
+  {
+    id: 'corporate',
+    color: '#2563eb',
+    accentBg: '#eff6ff',
+    icon: 'Building2',
+    label: { en: 'Corporate Office', id: 'Kantor & Korporat', zh: '企业办公' },
+    headline: {
+      en: 'End meeting-room mix-ups and keep every floor aligned.',
+      id: 'Akhiri rebutan ruang rapat dan jaga komunikasi seluruh lantai tetap selaras.',
+      zh: '终结会议室冲突，让每一层楼的信息保持一致。',
+    },
+    pain: {
+      en: 'Teams walk into occupied rooms, ghost bookings block prime boardrooms, and HR announcements stay buried in email.',
+      id: 'Tim sering salah masuk ruang rapat yang sedang dipakai, booking fiktif menghabiskan ruang besar, dan info HR terabaikan di email.',
+      zh: '误闯占用会议室、爽约占位频发，行政通知淹没在邮件里。',
+    },
+    solution: {
+      en: 'Place clear green/red door panels outside every room with one-tap check-in and auto-release for no-shows — paired with warm lobby welcome screens updated by HR in seconds.',
+      id: 'Pasang panel pintu hijau/merah jelas di luar ruang rapat dengan check-in 1 sentuhan dan lepas otomatis jika kosong — lengkap dengan layar sambutan lobi yang mudah diperbarui HR.',
+      zh: '门口平板以红绿灯直观显示占用并支持一键签到释放，搭配行政轻松更新的大堂迎宾屏。',
+    },
+    moment: {
+      en: 'Colleagues check room availability at a glance outside the glass door and book an open hour on the spot.',
+      id: 'Rekan kerja langsung melihat status ruang di pintu kaca dan booking slot kosong di tempat.',
+      zh: '同事路过玻璃门一眼看清状态，现场即可预订空闲时段。',
+    },
+    outcomes: [
+      { value: '1-Tap', label: { en: 'Book or check in right at the door', id: 'Booking atau check-in langsung di pintu', zh: '门口一键签到或即刻预订' } },
+      { value: 'Auto', label: { en: 'No-show rooms free up automatically', id: 'Ruang tanpa hadir otomatis kosong kembali', zh: '超时未签到自动释放' } },
+      { value: 'Safe', label: { en: 'Manager approval before screens update', id: 'Persetujuan manajer sebelum tayang', zh: '内容先审后播更安全' } },
+    ],
+    photo: LIFESTYLE.corpRoomPanel,
+    secondaryPhoto: LIFESTYLE.cmsManager,
+    liveScreenImg: '/showcase/34_room_door_display.webp',
+    liveDemoUrl: 'https://pi3.panelo.co/?roomDisplay=PMC-R301',
+    liveDemoLabel: { en: 'Try Live Room Panel', id: 'Coba Panel Ruang Rapat', zh: '体验会议室门牌' },
+  },
+  {
+    id: 'retail',
+    color: '#4f46e5',
+    accentBg: '#eef2ff',
+    icon: 'ShoppingBag',
+    label: { en: 'Retail & Pharmacy', id: 'Retail & Farmasi', zh: '零售与药房' },
+    headline: {
+      en: 'Launch seasonal promos across every store before doors open.',
+      id: 'Tayangkan promo musiman di seluruh cabang sebelum toko buka.',
+      zh: '开店前一键让所有门店同步焕新促销内容。',
+    },
+    pain: {
+      en: 'Branch staff juggle USB sticks, shelf price stickers don’t match promos, and head office can’t confirm what is actually playing.',
+      id: 'Staf cabang repot pakai flashdisk, label harga rak tidak cocok dengan promo, dan kantor pusat sulit memastikan layar sudah update.',
+      zh: '门店还在用 U 盘换图，价签与促销不同步，总部无法确认播放情况。',
+    },
+    solution: {
+      en: 'Schedule promo screens and update digital shelf labels centrally from head office. Drag new campaign images straight from Canva or your laptop and see proof that every branch played them.',
+      id: 'Jadwalkan layar promo dan perbarui label harga digital langsung dari pusat. Tarik desain dari Canva atau laptop lalu lihat bukti tayang tiap cabang.',
+      zh: '总部统一排期门店大屏与电子价签，直接从 Canva 拖入素材并核验每家店播放记录。',
+    },
+    moment: {
+      en: 'Shoppers compare clean shelf labels and notice a bright botanical promo right as they reach the counter.',
+      id: 'Pembeli membandingkan label harga rak yang rapi dan langsung melihat promo menarik di dekat kasir.',
+      zh: '顾客清晰查看货架电子价签，并被明亮的促销屏幕自然吸引。',
+    },
+    outcomes: [
+      { value: 'No USB', label: { en: 'Update 100 stores from one laptop', id: 'Update puluhan cabang dari 1 laptop', zh: '一台电脑管理所有门店' } },
+      { value: 'Sync', label: { en: 'Shelf labels match promos every time', id: 'Harga rak & promo selalu cocok', zh: '价签与海报实时一致' } },
+      { value: 'Proof', label: { en: 'Know every campaign actually aired', id: 'Bukti tayang jelas untuk setiap kampanye', zh: '每次投放都有播放记录' } },
+    ],
+    photo: LIFESTYLE.retailEsl,
+    secondaryPhoto: LIFESTYLE.cafeQrMenu,
+    liveScreenImg: '/showcase/37_esl_products_pharmacy.webp',
+    liveDemoUrl: 'https://www.pi3.panelo.co/templates',
+    liveDemoLabel: { en: 'Browse Store Templates', id: 'Lihat Template Toko', zh: '浏览门店模板' },
+  },
+  {
+    id: 'banking',
+    color: '#0891b2',
+    accentBg: '#ecfeff',
+    icon: 'Landmark',
+    label: { en: 'Banking & Hospitality', id: 'Perbankan & Hotel', zh: '银行与酒店' },
+    headline: {
+      en: 'Welcome every guest warmly with live rates, events & queues.',
+      id: 'Sambut setiap tamu dengan papan kurs, jadwal acara, dan antrian yang rapi.',
+      zh: '用清晰的实时汇率、活动指引与叫号热情迎接每位宾客。',
+    },
+    pain: {
+      en: 'International guests struggle with outdated exchange rate boards, unclear event halls, and single-language waiting screens.',
+      id: 'Tamu internasional kebingungan oleh papan kurs lama, jadwal ruangan tidak jelas, dan layar antrian yang hanya satu bahasa.',
+      zh: '国际宾客面对过期汇率牌、模糊活动指引及单一语言屏幕感到不便。',
+    },
+    solution: {
+      en: 'Keep currency buy/sell boards accurate even if the connection drops, show today’s ballroom/meeting schedule, and speak to guests in English, Bahasa Indonesia, or Chinese.',
+      id: 'Pastikan papan kurs beli/jual selalu akurat meski koneksi terputus, tampilkan jadwal acara hotel hari ini, dan layani tamu dalam EN, ID, atau ZH.',
+      zh: '断网依然稳定展示买卖汇率，同步宴会与会议日程，支持英文、印尼语及中文。',
+    },
+    moment: {
+      en: 'A traveler arriving at the sunlit lobby checks exchange rates and event schedules at a glance before heading to reception.',
+      id: 'Tamu dengan koper mengecek papan kurs dan jadwal ruangan sekilas di lobi sebelum menuju resepsionis.',
+      zh: '旅客在大堂一眼看清实时汇率与活动信息，安心前往前台。',
+    },
+    outcomes: [
+      { value: 'Live', label: { en: 'Rates synced from Sheets or APIs', id: 'Kurs otomatis dari Sheets atau API', zh: '汇率自动同步表格或接口' } },
+      { value: '3 Lang', label: { en: 'EN, ID & ZH ready out of the box', id: 'Siap pakai dalam EN, ID & ZH', zh: '开箱即用中/英/印三语' } },
+      { value: 'Always', label: { en: 'Never shows a blank screen offline', id: 'Layar tidak pernah kosong saat offline', zh: '断网不黑屏不报错' } },
+    ],
+    photo: LIFESTYLE.hotelFx,
+    secondaryPhoto: LIFESTYLE.hcQueue,
+    liveScreenImg: '/showcase/39_digital_currency_public.webp',
+    liveDemoUrl: 'https://pi3.panelo.co/?fx=PMC-FX',
+    liveDemoLabel: { en: 'Try Live FX Board', id: 'Coba Papan Kurs Live', zh: '体验实时汇率屏' },
+  },
+  {
+    id: 'campus',
+    color: '#059669',
+    accentBg: '#ecfdf5',
+    icon: 'Compass',
+    label: { en: 'Mall & Campus', id: 'Mall & Kampus', zh: '商场与校园' },
+    headline: {
+      en: 'Turn sprawling buildings into effortless journeys for every visitor.',
+      id: 'Ubah gedung besar multi-lantai menjadi pengalaman kunjungan yang mudah.',
+      zh: '让大型多层建筑成为每位访客的轻松旅程。',
+    },
+    pain: {
+      en: 'First-time visitors get lost across floors, event notices clutter walls, and idle lobby screens waste valuable space.',
+      id: 'Pengunjung baru sering tersesat antar lantai, pengumuman acara memenuhi dinding, dan layar lobi tidak menghasilkan nilai.',
+      zh: '首次到访容易迷路，纸质通知杂乱无章，闲置屏幕浪费流量价值。',
+    },
+    solution: {
+      en: 'Provide multi-floor interactive directories, synchronized corridor alerts, and even let local partners book sponsored screen slots directly from your ad portal.',
+      id: 'Sediakan direktori interaktif multi-lantai, pengumuman darurat serentak di koridor, hingga monetisasi slot iklan mitra langsung dari portal advertiser.',
+      zh: '提供多层交互导览与走廊同步通知，还可将闲置屏幕时段变现给合作品牌。',
+    },
+    moment: {
+      en: 'Two friends smile and point at the sunlit atrium kiosk, picking the fastest route to their event floor.',
+      id: 'Dua pengunjung menunjuk peta kiosk di atrium terang untuk memilih rute tercepat menuju lantai acara.',
+      zh: '两位访客在阳光中庭轻点导览大屏，快速找到活动楼层。',
+    },
+    outcomes: [
+      { value: '3+ Fl', label: { en: 'Multi-floor searchable directory maps', id: 'Peta direktori multi-lantai bisa dicari', zh: '支持跨楼层搜索导航' } },
+      { value: '1-Click', label: { en: 'Publish urgent notices across every hall', id: 'Kirim pengumuman darurat ke semua lorong', zh: '一键全楼同步紧急通知' } },
+      { value: '$$', label: { en: 'Monetize screens with partner ads', id: 'Ubah layar menjadi slot iklan bernilai', zh: '支持品牌广告合作创收' } },
+    ],
+    photo: LIFESTYLE.mallDirectory,
+    secondaryPhoto: LIFESTYLE.heroLobby,
+    liveScreenImg: '/showcase/49_wayfinding_kiosk_hero.webp',
+    liveDemoUrl: 'https://pi3.panelo.co/?wayfinding=PMC-HOSPITAL',
+    liveDemoLabel: { en: 'Try Interactive Map', id: 'Coba Peta Interaktif', zh: '体验互动导览' },
+  },
+];
+
+export const HUMAN_MOMENTS = [
+  {
+    img: LIFESTYLE.hcWayfinding,
+    vertical: 'Healthcare',
+    color: '#0d9488',
+    caption: {
+      en: 'Find your clinic & elevator in two taps — no wandering corridors.',
+      id: 'Temukan poli & lift dalam 2 sentuhan — tanpa bingung di koridor.',
+      zh: '轻点两下找到诊室与电梯，不再在走廊里迷路。',
+    },
+  },
+  {
+    img: LIFESTYLE.cafeSelfOrder,
+    vertical: 'F&B & Café',
+    color: '#d97706',
+    caption: {
+      en: 'Skip the cashier line and send orders straight to the barista.',
+      id: 'Lewati antrian kasir, pesanan langsung masuk ke barista.',
+      zh: '跳过收银排队，订单直达吧台与厨房。',
+    },
+  },
+  {
+    img: LIFESTYLE.corpRoomPanel,
+    vertical: 'Corporate',
+    color: '#2563eb',
+    caption: {
+      en: 'Check room availability at the door and tap once to check in.',
+      id: 'Lihat status ruang di pintu kaca, cukup 1 sentuhan untuk check-in.',
+      zh: '门口一眼看清占用状态，轻触一下即可签到。',
+    },
+  },
+  {
+    img: LIFESTYLE.cafeQrMenu,
+    vertical: 'Guest QR',
+    color: '#0d9488',
+    caption: {
+      en: 'Guests scan a clean tabletop QR to browse dishes & leave feedback.',
+      id: 'Tamu scan QR meja untuk lihat menu terbaru & kirim ulasan.',
+      zh: '宾客扫码即可浏览最新菜单并留下评价。',
+    },
+  },
+  {
+    img: LIFESTYLE.retailEsl,
+    vertical: 'Retail & Pharmacy',
+    color: '#4f46e5',
+    caption: {
+      en: 'Digital shelf labels stay accurate with every weekend promo.',
+      id: 'Label harga rak digital selalu akurat mengikuti promo terbaru.',
+      zh: '货架电子价签实时匹配每一场促销活动。',
+    },
+  },
+  {
+    img: LIFESTYLE.hotelFx,
+    vertical: 'Banking & Hotel',
+    color: '#0891b2',
+    caption: {
+      en: 'Travelers read live exchange rates & event schedules at a glance.',
+      id: 'Tamu membaca kurs terbaru & jadwal acara sekilas di lobi.',
+      zh: '旅客在大堂一眼看清实时汇率与活动日程。',
+    },
+  },
+  {
+    img: LIFESTYLE.mallDirectory,
+    vertical: 'Mall & Campus',
+    color: '#059669',
+    caption: {
+      en: 'Friends locate shops, cafés, and event halls together with ease.',
+      id: 'Pengunjung mencari tenant, kafe, dan aula acara bersama dengan mudah.',
+      zh: '访客轻松查找商户、餐饮与活动场馆。',
+    },
+  },
+  {
+    img: LIFESTYLE.hcQueue,
+    vertical: 'Waiting Areas',
+    color: '#0d9488',
+    caption: {
+      en: 'Calm waiting lounges where nobody misses their turn.',
+      id: 'Ruang tunggu tenang — tidak ada lagi antrian yang terlewat.',
+      zh: '安静有序的候诊大厅，再也不怕错过叫号。',
+    },
+  },
+];
+
+export const EASE_WORKFLOWS = [
+  {
+    id: 'template',
+    step: '01',
+    icon: 'LayoutTemplate',
+    title: {
+      en: 'Start from a Ready Template',
+      id: 'Mulai dari Template Siap Pakai',
+      zh: '从现成模板开始',
+    },
+    desc: {
+      en: 'Choose a layout tailored to your hospital, café, retail store, or office. No blank-page stress, no designer needed.',
+      id: 'Pilih tampilan siap pakai untuk rumah sakit, kafe, toko, atau kantor. Tidak perlu mulai dari nol atau jago desain.',
+      zh: '选择专为医院、咖啡厅、门店或办公室准备的版面，无需从零设计。',
+    },
+    img: '/showcase/17_layouts_gallery_11_hc.webp',
+    badge: { en: 'No IT Needed', id: 'Tanpa Tim IT', zh: '无需 IT' },
+  },
+  {
+    id: 'edit',
+    step: '02',
+    icon: 'Sparkles',
+    title: {
+      en: 'Update from Canva, Sheets or Drag & Drop',
+      id: 'Ubah dari Canva, Sheets, atau Drag & Drop',
+      zh: '从 Canva、表格或拖拽轻松修改',
+    },
+    desc: {
+      en: 'Drop photos straight from your laptop or Google Drive, import designs from Canva, or let prices sync automatically from Google Sheets.',
+      id: 'Tarik foto dari laptop atau Google Drive, import desain dari Canva, atau biarkan harga otomatis ikut Google Sheets.',
+      zh: '从电脑或 Google Drive 拖入图片，导入 Canva 设计，或通过 Google Sheets 自动同步价格。',
+    },
+    img: '/showcase/16_media_import_drag_yt_gdrive.webp',
+    badge: { en: '30-Second Update', id: 'Update 30 Detik', zh: '30 秒更新' },
+  },
+  {
+    id: 'publish',
+    step: '03',
+    icon: 'Send',
+    title: {
+      en: 'Approve & Publish to Every Screen',
+      id: 'Setujui & Tayang ke Semua Layar',
+      zh: '审批并一键发布至所有屏幕',
+    },
+    desc: {
+      en: 'Let branch teams draft content while managers approve in one click — then push updates across every floor and city instantly.',
+      id: 'Biarkan staf cabang menyiapkan konten dan manajer menyetujui 1 klik — langsung tayang di semua lantai dan kota.',
+      zh: '门店员工草拟内容、经理一键审批，即刻推送至每层楼与每个城市。',
+    },
+    img: '/showcase/22_schedules_5_hc.webp',
+    badge: { en: 'One Click Live', id: '1 Klik Tayang', zh: '一键上线' },
+  },
+];
+
+export const LIVE_DEMOS = [
+  {
+    title: 'Hospital Wayfinding',
+    vertical: 'Healthcare',
+    color: '#0d9488',
+    photo: LIFESTYLE.hcWayfinding,
+    desc: {
+      en: 'Search 90 rooms across 3 floors with wheelchair-friendly directions.',
+      id: 'Cari 90 ruangan di 3 lantai dengan rute ramah kursi roda.',
+      zh: '跨 3 层搜索 90 个点位并提供无障碍路线。',
+    },
+    url: 'https://pi3.panelo.co/?wayfinding=PMC-HOSPITAL',
+  },
+  {
+    title: 'Meeting Room Door Panel',
+    vertical: 'Corporate',
+    color: '#2563eb',
+    photo: LIFESTYLE.corpRoomPanel,
+    desc: {
+      en: 'See live status, amenities, upcoming agenda & tap to book now.',
+      id: 'Lihat status live, fasilitas, agenda hari ini & tombol booking.',
+      zh: '实时查看状态、设施与日程，并可现场预订。',
+    },
+    url: 'https://pi3.panelo.co/?roomDisplay=PMC-R301',
+  },
+  {
+    title: 'Café Self-Order Kiosk',
+    vertical: 'F&B & Café',
+    color: '#d97706',
+    photo: LIFESTYLE.cafeSelfOrder,
+    desc: {
+      en: 'Browse healthy bowls, add items to cart & watch orders reach the kitchen.',
+      id: 'Pilih menu, masuk keranjang & lihat pesanan mengalir ke dapur.',
+      zh: '浏览健康餐品、加入购物车并直连厨房屏。',
+    },
+    url: 'https://pi3.panelo.co/?selfOrder=PMC-CAFE',
+  },
+  {
+    title: 'QR Mobile Menu',
+    vertical: 'Guest Mobile',
+    color: '#0d9488',
+    photo: LIFESTYLE.cafeQrMenu,
+    desc: {
+      en: 'What guests see instantly after scanning the QR code on their table.',
+      id: 'Tampilan ringan di HP tamu begitu scan QR di meja.',
+      zh: '宾客扫码后在手机上即刻打开的轻量菜单。',
+    },
+    url: 'https://pi3.panelo.co/?menu=PMC-CAFE',
+  },
+  {
+    title: 'Outpatient Queue Kiosk',
+    vertical: 'Healthcare & Banking',
+    color: '#059669',
+    photo: LIFESTYLE.hcQueue,
+    desc: {
+      en: 'Pick a service counter and see live waiting count & estimated time.',
+      id: 'Pilih poli/layanan dan lihat jumlah antrian serta estimasi tunggu.',
+      zh: '选择服务窗口并实时查看排队人数与等待时长。',
+    },
+    url: 'https://pi3.panelo.co/?queue=PMC-OPD',
+  },
+  {
+    title: 'Hotel & Bank FX Board',
+    vertical: 'Banking & Hospitality',
+    color: '#0891b2',
+    photo: LIFESTYLE.hotelFx,
+    desc: {
+      en: 'Live currency exchange rates with built-in quick converter.',
+      id: 'Papan kurs beli/jual live lengkap dengan kalkulator konversi.',
+      zh: '实时买卖汇率牌价屏，内置快捷换算工具。',
+    },
+    url: 'https://pi3.panelo.co/?fx=PMC-FX',
+  },
+];

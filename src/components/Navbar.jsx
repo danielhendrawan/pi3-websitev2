@@ -21,12 +21,11 @@ export function Navbar() {
   }, [location.pathname]);
 
   const links = [
-    { to: '/features', label: t.nav.features },
-    { to: '/services', label: t.nav.services },
-    { to: '/os-devices', label: t.nav.players },
     { to: '/solutions', label: t.nav.solutions },
-    { to: '/developers', label: t.nav.developers },
+    { to: '/how-it-works', label: t.nav.howItWorks },
     { to: '/pricing', label: t.nav.pricing },
+    { to: '/templates', label: t.nav.templates },
+    { to: '/for-it', label: t.nav.forIt },
   ];
 
   return (
@@ -109,8 +108,9 @@ export function Navbar() {
           {[
             { to: '/', label: t.nav.home },
             ...links,
-            { to: '/how-it-works', label: t.nav.howItWorks },
-            { to: '/templates', label: t.nav.templates },
+            { to: '/os-devices', label: t.nav.players },
+            { to: '/developers', label: t.nav.developers },
+            { to: '/services', label: t.nav.services },
             { to: '/about', label: t.nav.about },
             { to: '/faq', label: 'FAQ' },
           ].map((item) => (

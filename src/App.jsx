@@ -11,6 +11,7 @@ import HowItWorks from './pages/HowItWorks';
 import Solutions from './pages/Solutions';
 import OSDevices from './pages/OSDevices';
 import Developers from './pages/Developers';
+import ForIT from './pages/ForIT';
 import Templates from './pages/Templates';
 import Pricing from './pages/Pricing';
 import FAQ from './pages/FAQ';
@@ -35,10 +36,11 @@ export default function App() {
       <main style={{ flex: 1 }}>
         <Routes>
           <Route path="/" element={<Home onZoom={setZoomItem} />} />
+          <Route path="/solutions" element={<Solutions onZoom={setZoomItem} />} />
+          <Route path="/how-it-works" element={<HowItWorks onZoom={setZoomItem} />} />
+          <Route path="/for-it" element={<ForIT onZoom={setZoomItem} />} />
           <Route path="/features" element={<Features onZoom={setZoomItem} />} />
           <Route path="/services" element={<Services onZoom={setZoomItem} />} />
-          <Route path="/how-it-works" element={<HowItWorks onZoom={setZoomItem} />} />
-          <Route path="/solutions" element={<Solutions onZoom={setZoomItem} />} />
           <Route path="/os-devices" element={<OSDevices onZoom={setZoomItem} />} />
           <Route path="/developers" element={<Developers onZoom={setZoomItem} />} />
           <Route path="/templates" element={<Templates onZoom={setZoomItem} />} />
