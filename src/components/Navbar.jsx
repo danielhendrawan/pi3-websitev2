@@ -94,7 +94,7 @@ export function Navbar() {
             <button
               type="button"
               className={`nav-link ${isIndustryActive ? 'active' : ''}`}
-              onClick={() => setIndOpen((v) => !v)}
+              onClick={() => setIndOpen(true)}
               style={{
                 border: 'none',
                 background: isIndustryActive ? 'var(--bg-tint-blue)' : 'transparent',
