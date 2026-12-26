@@ -27,6 +27,7 @@ import {
 import { useLang } from '../context/LangContext';
 import { Reveal } from '../components/Reveal';
 import { AnimatedCounter } from '../components/AnimatedCounter';
+import { AndroidCmsSection } from '../components/AndroidCmsSection';
 import { CMS_PORTAL_URL } from '../data/showcaseData';
 import {
   LIFESTYLE,
@@ -663,7 +664,7 @@ export default function Home({ onZoom }) {
                       {t.ease.cta} <ArrowRight size={15} />
                     </Link>
                     <a href={CMS_PORTAL_URL} target="_blank" rel="noopener noreferrer" className="btn btn-secondary btn-sm">
-                      Try CMS Portal <ArrowUpRight size={14} />
+                      {t.cta.tertiary} <ArrowUpRight size={14} />
                     </a>
                   </div>
                 </div>
@@ -714,6 +715,9 @@ export default function Home({ onZoom }) {
           </div>
         </div>
       </section>
+
+      {/* 5b. PI3 ANDROID CMS MOBILE APP (QR PAIRING + AI CO-PILOT) */}
+      <AndroidCmsSection onZoom={onZoom} />
 
       {/* 6. PEACE OF MIND (JARGON-FREE RELIABILITY) */}
       <section className="section section-white">

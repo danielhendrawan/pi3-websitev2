@@ -12,6 +12,7 @@ import Solutions from './pages/Solutions';
 import OSDevices from './pages/OSDevices';
 import Developers from './pages/Developers';
 import ForIT from './pages/ForIT';
+import Compare from './pages/Compare';
 import Templates from './pages/Templates';
 import Pricing from './pages/Pricing';
 import FAQ from './pages/FAQ';
@@ -38,6 +39,7 @@ export default function App() {
           <Route path="/" element={<Home onZoom={setZoomItem} />} />
           <Route path="/solutions" element={<Solutions onZoom={setZoomItem} />} />
           <Route path="/how-it-works" element={<HowItWorks onZoom={setZoomItem} />} />
+          <Route path="/compare" element={<Compare />} />
           <Route path="/for-it" element={<ForIT onZoom={setZoomItem} />} />
           <Route path="/features" element={<Features onZoom={setZoomItem} />} />
           <Route path="/services" element={<Services onZoom={setZoomItem} />} />

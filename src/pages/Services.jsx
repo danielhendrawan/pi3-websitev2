@@ -74,7 +74,7 @@ export default function Services({ onZoom }) {
 
           <div style={{ textAlign: 'center', marginTop: 12 }}>
             <Link to="/pricing" className="btn btn-primary btn-lg">
-              View Modular Add-On Store <ArrowRight size={17} />
+              {t.growth.ctaStore} <ArrowRight size={17} />
             </Link>
           </div>
         </div>

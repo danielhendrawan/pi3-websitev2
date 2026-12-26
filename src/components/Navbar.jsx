@@ -23,8 +23,8 @@ export function Navbar() {
   const links = [
     { to: '/solutions', label: t.nav.solutions },
     { to: '/how-it-works', label: t.nav.howItWorks },
+    { to: '/compare', label: t.nav.compare },
     { to: '/pricing', label: t.nav.pricing },
-    { to: '/templates', label: t.nav.templates },
     { to: '/for-it', label: t.nav.forIt },
   ];
 
@@ -109,6 +109,7 @@ export function Navbar() {
             { to: '/', label: t.nav.home },
             ...links,
             { to: '/os-devices', label: t.nav.players },
+            { to: '/templates', label: t.nav.templates },
             { to: '/developers', label: t.nav.developers },
             { to: '/services', label: t.nav.services },
             { to: '/about', label: t.nav.about },

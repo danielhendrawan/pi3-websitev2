@@ -87,7 +87,7 @@ export default function OSDevices({ onZoom }) {
 
           <div style={{ textAlign: 'center', marginTop: 40 }}>
             <Link to="/contact" className="btn btn-primary btn-lg">
-              Ask About Hardware Compatibility <ArrowRight size={17} />
+              {t.cta.primary} <ArrowRight size={17} />
             </Link>
           </div>
         </div>

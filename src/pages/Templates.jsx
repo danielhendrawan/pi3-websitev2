@@ -1,18 +1,41 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
+import { useLang } from '../context/LangContext';
 import { Reveal } from '../components/Reveal';
 import { HEALTHCARE_GALLERY } from '../data/showcaseData';
 
+const COPY = {
+  en: {
+    eyebrow: 'Live Template Gallery',
+    title: 'Real Layouts & Kiosk Views Built in Pi3',
+    subtitle: 'Every screen below was designed and rendered inside our live Panelo Medical Center showcase tenant — landscape, portrait, kiosk, KDS, and mobile QR formats ready to clone.',
+    cta: 'Request Custom Template Pack',
+  },
+  id: {
+    eyebrow: 'Galeri Template Live',
+    title: 'Layout & Tampilan Kiosk Nyata yang Dibuat di Pi3',
+    subtitle: 'Setiap layar di bawah dirancang dan dijalankan langsung di tenant showcase Panelo Medical Center — format landscape, portrait, kiosk, KDS, dan QR mobile siap dipakai.',
+    cta: 'Minta Paket Template Kustom',
+  },
+  zh: {
+    eyebrow: '真实模板库',
+    title: '全部版面与终端视图均在 Pi3 实时构建',
+    subtitle: '以下每块屏幕均来自 Panelo Medical Center 实时示范租户——横屏、竖屏、自助终端、厨房屏与手机扫码版面即刻复用。',
+    cta: '获取定制模板包',
+  },
+};
+
 export default function Templates({ onZoom }) {
+  const { lang } = useLang();
+  const c = COPY[lang] || COPY.en;
+
   return (
     <div>
       <section className="page-hero">
         <div className="container">
-          <span className="eyebrow">Live Template Gallery</span>
-          <h1>Real Layouts &amp; Kiosk Views Built in Pi3</h1>
-          <p>
-            Every screen below was designed and rendered inside our live Panelo Medical Center showcase tenant — landscape, portrait, kiosk, KDS, and mobile QR formats ready to clone.
-          </p>
+          <span className="eyebrow">{c.eyebrow}</span>
+          <h1>{c.title}</h1>
+          <p>{c.subtitle}</p>
         </div>
       </section>
 
@@ -21,11 +44,7 @@ export default function Templates({ onZoom }) {
           <div className="grid-3" style={{ gap: 22 }}>
             {HEALTHCARE_GALLERY.map((item, i) => (
               <Reveal key={item.title} delay={i * 0.04}>
-                <div
-                  className="card zoomable-wrap"
-                  onClick={() => onZoom({ src: item.img, alt: item.title })}
-                  style={{ overflow: 'hidden', cursor: 'zoom-in', height: '100%', display: 'flex', flexDirection: 'column' }}
-                >
+                <div className="card zoomable-wrap" onClick={() => onZoom({ src: item.img, alt: item.title })} style={{ overflow: 'hidden', cursor: 'zoom-in', height: '100%', display: 'flex', flexDirection: 'column' }}>
                   <div style={{ aspectRatio: '16 / 10', overflow: 'hidden', background: '#f1f5f9' }}>
                     <img src={item.img} alt={item.title} loading="lazy" className="zoomable-img" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top' }} />
                   </div>
@@ -40,7 +59,7 @@ export default function Templates({ onZoom }) {
 
           <div style={{ textAlign: 'center', marginTop: 44 }}>
             <Link to="/contact" className="btn btn-primary btn-lg">
-              Request Custom Template Pack <ArrowRight size={17} />
+              {c.cta} <ArrowRight size={17} />
             </Link>
           </div>
         </div>

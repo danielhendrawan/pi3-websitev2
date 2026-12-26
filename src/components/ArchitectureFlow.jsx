@@ -4,21 +4,42 @@ import { Cloud, Server, Cpu, Monitor, Smartphone, Code2, Radio } from 'lucide-re
 import { useLang } from '../context/LangContext';
 
 export function ArchitectureFlow() {
-  const { t } = useLang();
+  const { lang, t } = useLang();
   const [mode, setMode] = useState('cloud');
   const [activeNode, setActiveNode] = useState('bus');
 
   const isCloud = mode === 'cloud';
 
-  const nodeNotes = {
-    cms: isCloud
-      ? 'Managed Pi3 Go API + PostgreSQL on secure HTTPS cloud infrastructure with multi-tenant isolation & automated backups.'
-      : 'Self-hosted Go API + PostgreSQL binary running inside your local corporate VLAN / air-gapped server.',
-    bus: 'Sub-second layout publish, emergency overrides, queue ticket events, and heartbeat telemetry over NATS + SSE + REST.',
-    edge: '10+ player platforms cache video, images, offline RSS tables, FX rates, queue state, and Face Analytics v2 models locally.',
-    kiosk: 'Instant QR companion apps for room RSVP, café menus, live order tracking, queue tickets, and multi-floor wayfinding.',
-    erp: 'Canva-style OAuth 2.0 + PKCE S256 Open API v1 connects hospital HIS, POS, ERP, and HR directories with HMAC-SHA256 webhooks.',
+  const notesByLang = {
+    en: {
+      cms: isCloud
+        ? 'Managed Pi3 Go API + PostgreSQL on secure HTTPS cloud infrastructure with multi-tenant isolation & automated backups.'
+        : 'Self-hosted Go API + PostgreSQL binary running inside your local corporate VLAN / air-gapped server.',
+      bus: 'Sub-second layout publish, emergency overrides, queue ticket events, and heartbeat telemetry over NATS + SSE + REST.',
+      edge: '10+ player platforms cache video, images, offline RSS tables, FX rates, queue state, and Face Analytics v2 models locally.',
+      kiosk: 'Instant QR companion apps for room RSVP, café menus, live order tracking, queue tickets, and multi-floor wayfinding.',
+      erp: 'Canva-style OAuth 2.0 + PKCE S256 Open API v1 connects hospital HIS, POS, ERP, and HR directories with HMAC-SHA256 webhooks.',
+    },
+    id: {
+      cms: isCloud
+        ? 'Pi3 Go API + PostgreSQL terkelola di cloud HTTPS aman dengan isolasi multi-tenant & backup otomatis.'
+        : 'Binary Go API + PostgreSQL mandiri di dalam VLAN perusahaan / server lokal tanpa ketergantungan cloud.',
+      bus: 'Publikasi layout instan, override darurat, event antrian, dan telemetri heartbeat melalui NATS + SSE + REST.',
+      edge: '10+ platform player menyimpan cache video, gambar, tabel RSS offline, kurs FX, status antrian, dan model Face Analytics v2 secara lokal.',
+      kiosk: 'Aplikasi QR pendamping instan untuk RSVP ruang, menu kafe, pelacakan pesanan live, tiket antrian, dan wayfinding multi-lantai.',
+      erp: 'Open API v1 OAuth 2.0 + PKCE S256 ala Canva menghubungkan HIS rumah sakit, POS, ERP, dan direktori HR dengan webhook HMAC-SHA256.',
+    },
+    zh: {
+      cms: isCloud
+        ? '基于安全 HTTPS 云端的托管 Go API + PostgreSQL，具备多租户隔离与自动备份。'
+        : '可部署在企业内网 VLAN / 隔离服务器中的独立 Go API + PostgreSQL 服务。',
+      bus: '通过 NATS + SSE + REST 实现秒级版面发布、紧急插播、叫号事件与设备心跳同步。',
+      edge: '10+ 播放器平台本地缓存视频、图片、离线 RSS、汇率、排队状态及客流分析模型。',
+      kiosk: '扫码即用的移动端页面，支持会议室 RSVP、餐饮菜单、订单追踪、取号与多层导览。',
+      erp: 'Canva 风格 OAuth 2.0 + PKCE S256 Open API v1 对接 HIS、POS、ERP 与 HMAC-SHA256 Webhook。',
+    },
   };
+  const nodeNotes = notesByLang[lang] || notesByLang.en;
 
   return (
     <div

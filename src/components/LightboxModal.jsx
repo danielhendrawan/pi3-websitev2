@@ -53,7 +53,7 @@ export function LightboxModal({ item, onClose }) {
                 className="btn btn-secondary btn-sm"
                 aria-label="Close preview"
               >
-                <X size={16} /> Close
+                <X size={16} /> ×
               </button>
             </div>
           </motion.div>

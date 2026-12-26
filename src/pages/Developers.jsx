@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Shield, Webhook, Gauge, KeyRound, BookOpen, Code2 } from 'lucide-react';
+import { useLang } from '../context/LangContext';
 import { Reveal } from '../components/Reveal';
 import { DeviceFrame } from '../components/DeviceFrame';
 import { API_DOCS_URL } from '../data/showcaseData';
@@ -27,18 +28,52 @@ await fetch('https://api3.panelo.co/api/v1/services/menu/items', {
 });`;
 
 export default function Developers({ onZoom }) {
+  const { lang, t } = useLang();
+  const c = {
+    en: {
+      eyebrow: 'Open API Platform • Canva Connect Model',
+      title: 'Integrate Every Screen & Service via OAuth 2.0',
+      sub: 'Third-party ERPs, hospital HIS, POS systems, and custom apps subscribe under the Open API add-on, receive scoped OAuth 2.0 + PKCE S256 access, and automate Digital Signage plus all 8 services safely.',
+      docsBtn: 'Open Multi-Language API Docs',
+      specBtn: 'OpenAPI 3.1 Spec (JSON)',
+      qsEyebrow: 'Quickstart Snippet',
+      qsTitle: 'Clean REST Endpoints. Predictable Errors.',
+      qsDesc: 'Manage displays, playlists, schedules, media, room bookings, menu catalogs, ESL products, currency rates, queue tickets, self-orders, wayfinding POIs, and advertising campaigns programmatically.',
+      qsBtn: 'Request Developer Sandbox Access',
+    },
+    id: {
+      eyebrow: 'Platform Open API • Model Canva Connect',
+      title: 'Integrasikan Setiap Layar & Layanan melalui OAuth 2.0',
+      sub: 'ERP, HIS rumah sakit, sistem POS, dan aplikasi pihak ketiga berlangganan lewat add-on Open API, memperoleh akses OAuth 2.0 + PKCE S256 ber-scope, serta mengotomasi Signage dan 8 layanan lain dengan aman.',
+      docsBtn: 'Buka Dokumentasi API Multi-Bahasa',
+      specBtn: 'Spesifikasi OpenAPI 3.1 (JSON)',
+      qsEyebrow: 'Contoh Cepat',
+      qsTitle: 'Endpoint REST Bersih. Error Terprediksi.',
+      qsDesc: 'Kelola display, playlist, jadwal, media, room booking, menu, produk ESL, kurs FX, antrian, self-order, POI wayfinding, dan kampanye iklan secara programatik.',
+      qsBtn: 'Minta Akses Sandbox Developer',
+    },
+    zh: {
+      eyebrow: '开放 API 平台 • Canva Connect 模式',
+      title: '通过 OAuth 2.0 集成所有屏幕与服务',
+      sub: '第三方 ERP、医院 HIS、POS 与自定义应用通过 Open API 订阅接入 OAuth 2.0 + PKCE S256，安全自动化数字标牌及全部 8 项增值服务。',
+      docsBtn: '打开多语言 API 文档',
+      specBtn: 'OpenAPI 3.1 规范 (JSON)',
+      qsEyebrow: '快速上手',
+      qsTitle: '清晰 REST 接口，规范错误返回。',
+      qsDesc: '以编程方式管理屏幕、播放列表、排期、媒体、会议室、菜单、电子价签、汇率、排队、自助点餐、导览点位与广告投放。',
+      qsBtn: '申请开发者沙盒权限',
+    },
+  }[lang] || {};
   return (
     <div>
       <section className="page-hero">
         <div className="container">
-          <span className="eyebrow indigo">Open API Platform • Canva Connect Model</span>
-          <h1>Integrate Every Screen &amp; Service via OAuth 2.0</h1>
-          <p>
-            Third-party ERPs, hospital HIS, POS systems, and custom apps subscribe under the Open API add-on, receive scoped OAuth 2.0 + PKCE S256 access, and automate Digital Signage plus all 8 services safely.
-          </p>
+          <span className="eyebrow indigo">{c.eyebrow}</span>
+          <h1>{c.title}</h1>
+          <p>{c.sub}</p>
           <div style={{ display: 'flex', justifyContent: 'center', gap: 12, marginTop: 28, flexWrap: 'wrap' }}>
             <a href={API_DOCS_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-lg">
-              <BookOpen size={17} /> Open Multi-Language API Docs <ArrowUpRight size={16} />
+              <BookOpen size={17} /> {c.docsBtn} <ArrowUpRight size={16} />
             </a>
             <a
               href="https://api3.panelo.co/api/v1/openapi.json"
@@ -46,7 +81,7 @@ export default function Developers({ onZoom }) {
               rel="noopener noreferrer"
               className="btn btn-secondary btn-lg"
             >
-              <Code2 size={17} /> OpenAPI 3.1 Spec (JSON)
+              <Code2 size={17} /> {c.specBtn}
             </a>
           </div>
         </div>
@@ -78,15 +113,15 @@ export default function Developers({ onZoom }) {
 
           <div className="grid-2" style={{ gap: 28, alignItems: 'center', marginBottom: 48 }}>
             <div>
-              <span className="eyebrow">Quickstart Snippet</span>
+              <span className="eyebrow">{c.qsEyebrow}</span>
               <h2 style={{ fontSize: '1.8rem', fontWeight: 800, marginBottom: 12 }}>
-                Clean REST Endpoints. Predictable Errors.
+                {c.qsTitle}
               </h2>
               <p style={{ color: 'var(--text-muted)', marginBottom: 20, lineHeight: 1.65 }}>
-                Manage displays, playlists, schedules, media, room bookings, menu catalogs, ESL products, currency rates, queue tickets, self-orders, wayfinding POIs, and advertising campaigns programmatically.
+                {c.qsDesc}
               </p>
               <Link to="/contact" className="btn btn-primary">
-                Request Developer Sandbox Access
+                {c.qsBtn}
               </Link>
             </div>
             <pre className="code-block">{SAMPLE_SNIPPET}</pre>

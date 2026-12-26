@@ -344,6 +344,7 @@ code, pre {
 .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
 .split-phone { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 20px; align-items: center; }
 .split-pricing { display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; align-items: center; }
+.compare-bar-row { display: grid; grid-template-columns: 150px minmax(0, 1fr) 74px; gap: 14px; align-items: center; }
 
 /* Subtle Grid Background Overlay */
 .bg-grid-pattern {
@@ -758,6 +759,7 @@ code, pre {
   .container { padding: 0 18px; }
   .nav-desktop-cta { display: none; }
   .frame-desktop-badge { display: none !important; }
+  .compare-bar-row { grid-template-columns: 104px minmax(0, 1fr) 58px; gap: 8px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

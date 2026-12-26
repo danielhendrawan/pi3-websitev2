@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { useLang } from '../context/LangContext';
 import { Reveal } from '../components/Reveal';
 import { DeviceFrame } from '../components/DeviceFrame';
+import { AndroidCmsSection } from '../components/AndroidCmsSection';
 import { CMS_PORTAL_URL, LIFECYCLE_STEPS } from '../data/showcaseData';
 import { EASE_WORKFLOWS, LIFESTYLE } from '../data/verticalsData';
 
@@ -26,15 +27,25 @@ export default function HowItWorks({ onZoom }) {
               <img src={LIFESTYLE.cmsManager} alt="Modern workspace ready for effortless signage updates" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
             </div>
             <div>
-              <span className="badge badge-teal" style={{ marginBottom: 12 }}>Built for Non-IT Teams</span>
+              <span className="badge badge-teal" style={{ marginBottom: 12 }}>
+                {lang === 'id' ? 'Dibuat untuk Tim Non-IT' : lang === 'zh' ? '为非技术团队打造' : 'Built for Non-IT Teams'}
+              </span>
               <h2 style={{ fontSize: '1.85rem', fontWeight: 800, marginBottom: 12 }}>
-                Keep Using Tools Your Team Already Knows
+                {lang === 'id'
+                  ? 'Tetap Gunakan Alat yang Sudah Dikuasai Tim Anda'
+                  : lang === 'zh'
+                  ? '继续使用团队熟悉的工具'
+                  : 'Keep Using Tools Your Team Already Knows'}
               </h2>
               <p style={{ color: 'var(--text-muted)', lineHeight: 1.65, marginBottom: 20 }}>
-                Update menus straight from <strong>Google Sheets</strong>, pull branded posters from <strong>Canva</strong>, drag media from <strong>Google Drive</strong>, or start with a ready-made template — then publish across every branch in seconds.
+                {lang === 'id'
+                  ? 'Perbarui menu langsung dari Google Sheets, tarik poster dari Canva, ambil media dari Google Drive, atau mulai dari template siap pakai — lalu tayang ke semua cabang dalam hitungan detik.'
+                  : lang === 'zh'
+                  ? '直接通过 Google Sheets 更新菜单、从 Canva 导入海报、从 Google Drive 拖拽素材，或从现成模板起步，几秒同步至所有门店。'
+                  : 'Update menus straight from Google Sheets, pull branded posters from Canva, drag media from Google Drive, or start with a ready-made template — then publish across every branch in seconds.'}
               </p>
               <a href={CMS_PORTAL_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-                Open CMS Portal <ArrowUpRight size={16} />
+                {t.cta.tertiary} <ArrowUpRight size={16} />
               </a>
             </div>
           </div>
@@ -57,6 +68,8 @@ export default function HowItWorks({ onZoom }) {
           </div>
         </div>
       </section>
+
+      <AndroidCmsSection onZoom={onZoom} />
 
       <section className="section section-subtle">
         <div className="container" style={{ display: 'flex', flexDirection: 'column', gap: 28 }}>

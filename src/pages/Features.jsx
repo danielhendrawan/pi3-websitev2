@@ -12,7 +12,7 @@ export default function Features({ onZoom }) {
       <section className="page-hero">
         <div className="container">
           <span className="eyebrow">{t.bento.eyebrow}</span>
-          <h1>Core Digital Signage Engine, Engineered for Real Teams</h1>
+          <h1>{t.bento.title}</h1>
           <p>{t.bento.subtitle}</p>
         </div>
       </section>
@@ -71,7 +71,7 @@ export default function Features({ onZoom }) {
 
           <div style={{ textAlign: 'center', marginTop: 48 }}>
             <Link to="/services" className="btn btn-primary btn-lg">
-              Explore 9 Add-On Services <ArrowRight size={17} />
+              {t.services.viewAll} <ArrowRight size={17} />
             </Link>
           </div>
         </div>

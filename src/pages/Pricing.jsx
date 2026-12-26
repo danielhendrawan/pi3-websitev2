@@ -7,6 +7,28 @@ import { ADDON_SERVICES, CMS_PORTAL_URL } from '../data/showcaseData';
 
 export default function Pricing({ onZoom }) {
   const { lang, t } = useLang();
+  const isId = lang === 'id';
+  const isZh = lang === 'zh';
+  const tr = {
+    coreTitle: isId ? 'Lisensi Inti Pi3 Digital Signage' : isZh ? 'Pi3 核心数字标牌授权' : 'Pi3 Core Digital Signage License',
+    coreDesc: isId
+      ? 'Lisensi fleksibel per layar dengan opsi Cloud SaaS atau On-Premises. Sudah termasuk seluruh fitur desain, jadwal, sinkronisasi, dan analitik inti.'
+      : isZh
+      ? '灵活按屏幕授权，支持云端 SaaS 或本地部署。包含全部核心设计、排期、同步与分析功能。'
+      : 'Flexible per-display licensing with Cloud SaaS or On-Premises deployment. Includes every core design, scheduling, sync, and analytics capability.',
+    coreItems: isId
+      ? ['Canvas Designer & Timeline', 'Media Library, Cutter & GDrive/YT', 'Playlist & Jadwal 5 Layer', 'Sinkronisasi Layar & Video Wall', 'Log Audit Proof of Play', 'QR, Touch & Face Analytics v2', 'Player Multi-OS Offline-First', 'EN / ID / ZH + Approval Konten']
+      : isZh
+      ? ['画布设计器与时间轴', '媒体库、剪辑与 GDrive/YT', '播放列表与 5 层排期', '多屏同步与拼接墙', '播放证明审计日志', 'QR、触控与客流分析 v2', '多系统离线优先播放器', '中/英/印三语 + 内容审批']
+      : ['Canvas Designer & Timeline', 'Media Library, Cutter & GDrive/YT', 'Playlists & 5-Layer Schedules', 'Sync Display & Video Walls', 'Proof of Play Audit Logs', 'QR, Touch & Face Analytics v2', 'Multi-OS Offline-First Players', 'EN / ID / ZH + Role Approvals'],
+    addonHead: isId ? '9 Layanan Add-On Modular' : isZh ? '9 大模块化增值服务' : '9 Modular Add-On Services',
+    addonSub: isId
+      ? 'Pilih kombinasi layanan sesuai kebutuhan organisasi Anda. Hubungi kami untuk penawaran volume multi-cabang.'
+      : isZh
+      ? '按需自由组合服务模块，欢迎联系获取多门店或年度批量报价。'
+      : 'Select any combination of services for your organization. Contact our team for tailored multi-site, hospital, retail chain, or annual volume quotes.',
+    details: isId ? 'Detail' : isZh ? '详情' : 'Details',
+  };
 
   return (
     <div>
@@ -42,22 +64,13 @@ export default function Pricing({ onZoom }) {
               <div>
                 <span className="badge badge-blue" style={{ marginBottom: 12 }}>{t.pricing.includedBadge}</span>
                 <h2 style={{ fontSize: '1.9rem', fontWeight: 800, marginBottom: 12 }}>
-                  Pi3 Core Digital Signage License
+                  {tr.coreTitle}
                 </h2>
                 <p style={{ color: 'var(--text-secondary)', marginBottom: 18, lineHeight: 1.65 }}>
-                  Flexible per-display licensing with Cloud SaaS or On-Premises deployment. Includes every core design, scheduling, sync, and analytics capability.
+                  {tr.coreDesc}
                 </p>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 10, marginBottom: 22 }}>
-                  {[
-                    'Canvas Designer & Timeline',
-                    'Media Library, Cutter & GDrive/YT',
-                    'Playlists & 5-Layer Schedules',
-                    'Sync Display & Video Walls',
-                    'Proof of Play Audit Logs',
-                    'QR, Touch & Face Analytics v2',
-                    'Multi-OS Offline-First Players',
-                    'EN / ID / ZH + Role Approvals',
-                  ].map((item) => (
+                  {tr.coreItems.map((item) => (
                     <div key={item} style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: '0.86rem', color: 'var(--text-secondary)', fontWeight: 500 }}>
                       <CheckCircle2 size={15} color="#2563eb" /> {item}
                     </div>
@@ -83,10 +96,8 @@ export default function Pricing({ onZoom }) {
 
           {/* 9 Modular Add-Ons */}
           <div className="section-head" style={{ marginBottom: 36 }}>
-            <h2>9 Modular Add-On Services</h2>
-            <p>
-              Select any combination of services for your organization. Contact our team for tailored multi-site, hospital, retail chain, or annual volume quotes.
-            </p>
+            <h2>{tr.addonHead}</h2>
+            <p>{tr.addonSub}</p>
           </div>
 
           <div className="grid-3" style={{ gap: 20 }}>
@@ -124,7 +135,7 @@ export default function Pricing({ onZoom }) {
                       {t.pricing.requestQuote}
                     </Link>
                     <Link to="/services" className="btn btn-ghost btn-sm">
-                      Details
+                      {tr.details}
                     </Link>
                   </div>
                 </div>
