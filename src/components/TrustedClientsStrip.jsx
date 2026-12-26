@@ -78,30 +78,30 @@ export function TrustedClientsStrip() {
             {c.cta} <ArrowRight size={14} />
           </Link>
         </div>
-      </div>
 
-      {/* Seamless Infinite Left -> Right Monochrome Logo Marquee */}
-      <div className="logo-marquee-viewport" aria-label="Trusted client logos">
-        <div className="logo-marquee-track">
-          {[0, 1].map((dup) => (
-            <div key={dup} className="logo-marquee-group" aria-hidden={dup === 1}>
-              {halfTrack.map((logo, idx) => (
-                <Link
-                  key={`${dup}-${logo.id}-${idx}`}
-                  to="/clients"
-                  className="logo-marquee-item"
-                  title={logo.name}
-                  tabIndex={dup === 1 ? -1 : 0}
-                >
-                  <img
-                    src={logo.src}
-                    alt={dup === 1 ? '' : logo.name}
-                    style={{ height: logo.h, width: 'auto', display: 'block' }}
-                  />
-                </Link>
-              ))}
-            </div>
-          ))}
+        {/* Seamless Infinite Left -> Right Monochrome Logo Marquee (bounded by container) */}
+        <div className="logo-marquee-viewport" aria-label="Trusted client logos">
+          <div className="logo-marquee-track">
+            {[0, 1].map((dup) => (
+              <div key={dup} className="logo-marquee-group" aria-hidden={dup === 1}>
+                {halfTrack.map((logo, idx) => (
+                  <Link
+                    key={`${dup}-${logo.id}-${idx}`}
+                    to="/clients"
+                    className="logo-marquee-item"
+                    title={logo.name}
+                    tabIndex={dup === 1 ? -1 : 0}
+                  >
+                    <img
+                      src={logo.src}
+                      alt={dup === 1 ? '' : logo.name}
+                      style={{ height: logo.h, width: 'auto', display: 'block' }}
+                    />
+                  </Link>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
 
