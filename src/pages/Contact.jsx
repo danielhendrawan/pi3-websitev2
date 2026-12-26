@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { CheckCircle2, ArrowUpRight, Mail, Globe2, Server } from 'lucide-react';
 import { useLang } from '../context/LangContext';
+import { PageVisualBanner } from '../components/PageVisualBanner';
 import { CMS_PORTAL_URL, API_DOCS_URL, ADDON_SERVICES } from '../data/showcaseData';
 
 const COPY = {
@@ -107,6 +108,13 @@ export default function Contact() {
 
       <section className="section section-subtle">
         <div className="container">
+          <PageVisualBanner
+            src="/lifestyle/page_contact_consult.webp"
+            alt="Friendly consultation room for tailored signage planning"
+            eyebrow={lang === 'id' ? 'Konsultasi Santai & Cepat' : lang === 'zh' ? '轻松快速沟通' : 'Friendly Consultation'}
+            title={lang === 'id' ? 'Diskusikan Skenario Layar Anda Bersama Tim Kami' : lang === 'zh' ? '与我们一起规划您的专属屏幕方案' : 'Design Your Screen Experience Together'}
+            desc={lang === 'id' ? 'Ceritakan lokasi & jumlah layar — kami siapkan demo langsung sesuai industri Anda (Healthcare, F&B, Kantor, Retail, Hotel, atau Kampus).' : lang === 'zh' ? '告诉我们场景与屏幕数量，我们为您安排定制演示与清晰报价。' : 'Tell us about your lobby, clinic, café, or office — we will tailor a live walkthrough and straightforward quote to match your goals.'}
+          />
           <div style={{ display: 'grid', gridTemplateColumns: '1.35fr 0.85fr', gap: 28, alignItems: 'start' }} className="contact-grid">
             <div className="card" style={{ padding: 32 }}>
               {submitted ? (

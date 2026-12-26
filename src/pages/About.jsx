@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { Layers, WifiOff, Globe2, ArrowRight } from 'lucide-react';
 import { useLang } from '../context/LangContext';
 import { Reveal } from '../components/Reveal';
+import { PageVisualBanner } from '../components/PageVisualBanner';
 import { DeviceFrame } from '../components/DeviceFrame';
 
 const COPY = {
@@ -61,6 +62,13 @@ export default function About({ onZoom }) {
 
       <section className="section section-white">
         <div className="container">
+          <PageVisualBanner
+            src="/lifestyle/page_about_specialists.webp"
+            alt="Modern specialists walking through a connected digital hallway"
+            eyebrow={lang === 'id' ? 'Berawal dari Kebutuhan Nyata' : lang === 'zh' ? '源自真实场景需求' : 'Built Around Real People'}
+            title={lang === 'id' ? 'Teknologi yang Tenang & Mudah Dipakai Semua Tim' : lang === 'zh' ? '让每位员工都能轻松上手的温暖科技' : 'Calm Technology That Empowers Everyday Teams'}
+            desc={lang === 'id' ? 'Pi3 dirancang agar staf operasional fokus melayani manusia — sementara layar, antrian, menu, dan AI bekerja otomatis di belakang layar.' : lang === 'zh' ? '让一线人员专注服务顾客，屏幕、排队、菜单与 AI 在幕后默默协同。' : 'We build Pi3 so front-line teams can focus on welcoming people — while screens, queues, room panels, and privacy-first AI work seamlessly behind the scenes.'}
+          />
           <div className="grid-3" style={{ marginBottom: 48 }}>
             {c.pillars.map((p, i) => {
               const Icon = icons[i];

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { Monitor, Code2, ShieldCheck, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { useLang } from '../context/LangContext';
 import { Reveal } from '../components/Reveal';
+import { PageVisualBanner } from '../components/PageVisualBanner';
 import { ArchitectureFlow } from '../components/ArchitectureFlow';
 import { API_DOCS_URL } from '../data/showcaseData';
 
@@ -59,6 +60,14 @@ export default function ForIT() {
 
       <section className="section section-white">
         <div className="container">
+          <PageVisualBanner
+            src="/lifestyle/page_for_it_studio.webp"
+            alt="Clean modern workspace for IT and engineering teams"
+            eyebrow={lang === 'id' ? 'Ramah Tim IT & Keamanan' : lang === 'zh' ? 'IT 与安全团队友好' : 'IT & Engineering Friendly'}
+            title={lang === 'id' ? 'Mudah Diintegrasikan, Aman Dijalankan On-Premises maupun Cloud' : lang === 'zh' ? '易于集成，兼顾云端与本地安全' : 'Easy to Integrate, Safe to Run Anywhere'}
+            desc={lang === 'id' ? 'Dukungan 10+ OS player, Open API OAuth 2.0 ala Canva, dan arsitektur tahan offline memberi ketenangan penuh bagi tim IT.' : lang === 'zh' ? '支持 10+ 播放器平台、Canva 风格 OAuth 2.0 开放 API 与离线架构。' : 'Ten-plus player targets, Canva-style OAuth 2.0 APIs, and offline-resilient caching keep IT maintenance low and uptime high.'}
+            reverse
+          />
           <div className="grid-3" style={{ gap: 22, marginBottom: 48 }}>
             {c.cards.map((item, i) => {
               const Icon = icons[i];

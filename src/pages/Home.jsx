@@ -27,6 +27,7 @@ import {
 import { useLang } from '../context/LangContext';
 import { Reveal } from '../components/Reveal';
 import { AnimatedCounter } from '../components/AnimatedCounter';
+import { AiEnablerSection } from '../components/AiEnablerSection';
 import { AndroidCmsSection } from '../components/AndroidCmsSection';
 import { CMS_PORTAL_URL } from '../data/showcaseData';
 import {
@@ -300,6 +301,9 @@ export default function Home({ onZoom }) {
           </div>
         </div>
       </section>
+
+      {/* 2b. AI ENABLER: PROGRAMMATIC FA + AI CO-PILOT */}
+      <AiEnablerSection onZoom={onZoom} aiBannerImg="/lifestyle/ai_programmatic_fa.webp" />
 
       {/* 3. INTERACTIVE VERTICAL MARKET SELECTOR (HUMAN + OUTCOME FIRST) */}
       <section id="verticals" className="section section-subtle">

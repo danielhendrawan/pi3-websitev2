@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { CheckCircle2, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { useLang } from '../context/LangContext';
 import { Reveal } from '../components/Reveal';
+import { PageVisualBanner } from '../components/PageVisualBanner';
 import { DeviceFrame } from '../components/DeviceFrame';
 import { ADDON_SERVICES, CMS_PORTAL_URL } from '../data/showcaseData';
 
@@ -50,6 +51,13 @@ export default function Pricing({ onZoom }) {
 
       <section className="section section-white">
         <div className="container">
+          <PageVisualBanner
+            src="/lifestyle/page_pricing_exec.webp"
+            alt="Modern boardroom planning modular digital signage rollout"
+            eyebrow={isId ? 'Mulai Kecil, Tumbuh Fleksibel' : isZh ? '从小起步，弹性扩容' : 'Start Small, Scale Confidently'}
+            title={isId ? 'Bayar Hanya Sesuai Kebutuhan Tiap Lokasi' : isZh ? '按站点实际需求灵活启用' : 'Only Activate What Each Site Actually Uses'}
+            desc={isId ? 'Aktifkan layanan per lokasi tanpa biaya berlebih — mulai dari layar informasi lobi hingga antrian, menu, room booking, dan wayfinding.' : isZh ? '无需为闲置功能付费——从大厅信息屏按需扩展至叫号、菜单、会议室与导览。' : 'No rigid all-in bundles. Start with one lobby TV and switch on Room Booking, Menu Boards, Queues, AI FA, or Wayfinding whenever your team is ready.'}
+          />
           {/* Core Signage Card */}
           <Reveal>
             <div

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { useLang } from '../context/LangContext';
 import { Reveal } from '../components/Reveal';
+import { PageVisualBanner } from '../components/PageVisualBanner';
 import { HEALTHCARE_GALLERY } from '../data/showcaseData';
 
 const COPY = {
@@ -41,6 +42,13 @@ export default function Templates({ onZoom }) {
 
       <section className="section section-subtle">
         <div className="container">
+          <PageVisualBanner
+            src="/lifestyle/page_templates_cafe.webp"
+            alt="Fresh appetizing café visuals ready for menu board templates"
+            eyebrow={lang === 'id' ? 'Siap Pakai & Mudah Diubah' : lang === 'zh' ? '开箱即用，轻松换图' : 'Ready to Use, Easy to Edit'}
+            title={lang === 'id' ? 'Pilih Layout Favorit, Ganti Foto & Langsung Tayang' : lang === 'zh' ? '选定喜欢的版面，换图即刻上线' : 'Pick a Look, Swap Your Photos & Go Live'}
+            desc={lang === 'id' ? 'Seluruh template mendukung layar landscape, portrait, kiosk interaktif, hingga tampilan QR mobile.' : lang === 'zh' ? '所有模板覆盖横屏、竖屏、触控终端与手机扫码端。' : 'Every layout adapts effortlessly across landscape TVs, portrait totems, touch kiosks, kitchen screens, and guest mobile phones.'}
+          />
           <div className="grid-3" style={{ gap: 22 }}>
             {HEALTHCARE_GALLERY.map((item, i) => (
               <Reveal key={item.title} delay={i * 0.04}>

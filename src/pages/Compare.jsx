@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Check, Minus, HelpCircle, X, ArrowRight, ShieldCheck, Info } from 'lucide-react';
 import { useLang } from '../context/LangContext';
 import { Reveal } from '../components/Reveal';
+import { PageVisualBanner } from '../components/PageVisualBanner';
 import {
   COVERAGE_SUMMARY,
   COMPETITORS,
@@ -129,11 +130,18 @@ export default function Compare() {
       {/* 1. Coverage Bar Chart */}
       <section className="section section-white">
         <div className="container">
+          <PageVisualBanner
+            src="/lifestyle/page_compare_boardroom.webp"
+            alt="Executive decision room comparing digital signage platforms"
+            eyebrow={lang === 'id' ? 'Pilihan Cerdas Tanpa Kompromi' : lang === 'zh' ? '明智选型，告别堆砌' : 'Smarter Choice, Fewer Vendors'}
+            title={lang === 'id' ? 'Bandingkan Berdasarkan Kebutuhan Nyata Tim Anda' : lang === 'zh' ? '基于团队真实需求客观对比' : 'Compare Based on Real Everyday Workflows'}
+            desc={lang === 'id' ? 'Bukan sekadar daftar fitur teknis — lihat bagaimana satu platform Pi3 menggantikan layar signage, antrian, room booking, menu, dan wayfinding sekaligus.' : lang === 'zh' ? '不只看参数表——看看 Pi3 如何用一个平台替代标牌、叫号、会议室、菜单与导览。' : 'Look beyond generic signage players — see how one easy Pi3 platform replaces separate tools for signage, room booking, menus, queues, and wayfinding.'}
+          />
           <Reveal className="section-head" style={{ marginBottom: 34 }}>
             <h2>{c.summaryTitle}</h2>
           </Reveal>
 
-          <div className="card" style={{ padding: 'clamp(22px, 3vw, 34px)', maxWidth: 920, margin: '0 auto' }}>
+          <div className="card" style={{ padding: 'clamp(16px, 3vw, 34px)', maxWidth: 920, margin: '0 auto', overflow: 'hidden' }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
               {COVERAGE_SUMMARY.map((item) => {
                 const pctD = (item.direct / 77) * 100;

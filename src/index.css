@@ -759,7 +759,8 @@ code, pre {
   .container { padding: 0 18px; }
   .nav-desktop-cta { display: none; }
   .frame-desktop-badge { display: none !important; }
-  .compare-bar-row { grid-template-columns: 104px minmax(0, 1fr) 58px; gap: 8px; }
+  .compare-bar-row { grid-template-columns: 92px minmax(0, 1fr) 54px; gap: 6px; font-size: 0.78rem; }
+  .eyebrow { max-width: 100%; flex-wrap: wrap; justify-content: center; text-align: center; }
 }
 
 @media (prefers-reduced-motion: reduce) {

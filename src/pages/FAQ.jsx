@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ChevronDown, ArrowRight } from 'lucide-react';
 import { useLang } from '../context/LangContext';
 import { Reveal } from '../components/Reveal';
+import { PageVisualBanner } from '../components/PageVisualBanner';
 
 const FAQ_DATA = {
   en: {
@@ -119,7 +120,14 @@ export default function FAQ() {
       </section>
 
       <section className="section section-subtle">
-        <div className="container" style={{ maxWidth: 820 }}>
+        <div className="container" style={{ maxWidth: 860 }}>
+          <PageVisualBanner
+            src="/lifestyle/page_faq_lounge.webp"
+            alt="Calm modern waiting lounge powered by Pi3 signage"
+            eyebrow={lang === 'id' ? 'Jawaban Jelas & Jujur' : lang === 'zh' ? '清晰直接的解答' : 'Clear, Jargon-Free Answers'}
+            title={lang === 'id' ? 'Semua Pertanyaan Umum Sebelum Memulai Pi3' : lang === 'zh' ? '上线前最常被问到的问题' : 'Everything Non-IT & IT Teams Ask First'}
+            desc={lang === 'id' ? 'Pelajari kemudahan kelola konten, ketahanan offline, privasi AI Face Analytics, hingga opsi Cloud & On-Premises.' : lang === 'zh' ? '了解轻松内容管理、断网续航、AI 隐私保护与云端/私有化部署选项。' : 'Learn about everyday ease of use, offline playback, privacy-first Face Analytics AI, mobile QR pairing, and deployment freedom.'}
+          />
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
             {data.items.map((item, i) => {
               const open = openIdx === i;

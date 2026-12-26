@@ -25,11 +25,11 @@ const TRANSLATIONS = {
       requestQuote: 'Book Demo / Quote',
     },
     hero: {
-      badge: 'Digital Signage Made for Real People & Everyday Teams',
+      badge: 'AI-Enabled Digital Signage • AI Co-Pilot + Programmatic Face Analytics',
       titleStart: 'Right Information.',
-      titleHighlight: 'Right Moment. Zero Confusion.',
+      titleHighlight: 'Right Moment. Powered by AI.',
       subtitle:
-        'Help patients find their clinic, let café guests order without waiting, end meeting-room mix-ups, and update every screen in seconds — no IT degree required.',
+        'An AI-enabled platform made for real people: manage every screen by voice with AI Co-Pilot, trigger relevant programmatic ads automatically via anonymous Face Analytics (FA), and keep every lobby calm & up to date in seconds.',
       ctaPrimary: 'Explore Your Industry',
       ctaSecondary: 'See How Easy It Is',
       ctaQuote: 'Book a Free Demo',
@@ -221,11 +221,11 @@ const TRANSLATIONS = {
       requestQuote: 'Jadwalkan Demo',
     },
     hero: {
-      badge: 'Digital Signage untuk Pengalaman Nyata & Tim Sehari-hari',
+      badge: 'Digital Signage Berbasis AI • AI Co-Pilot + Programmatic Face Analytics',
       titleStart: 'Informasi Tepat.',
-      titleHighlight: 'Momen Tepat. Tanpa Bingung.',
+      titleHighlight: 'Momen Tepat. Didukung AI.',
       subtitle:
-        'Bantu pasien menemukan poli tanpa tersesat, biarkan tamu kafe pesan tanpa antre panjang, akhiri rebutan ruang rapat, dan perbarui semua layar dalam hitungan detik — tanpa perlu orang IT.',
+        'Platform AI enabler untuk pengalaman nyata: kelola layar lewat suara dengan AI Co-Pilot, picu iklan programmatic otomatis via Face Analytics (FA) anonim, dan perbarui semua layar dalam hitungan detik tanpa ribet.',
       ctaPrimary: 'Pilih Industri Anda',
       ctaSecondary: 'Lihat Cara Mudahnya',
       ctaQuote: 'Jadwalkan Demo Gratis',
@@ -416,11 +416,11 @@ const TRANSLATIONS = {
       requestQuote: '预约演示 / 报价',
     },
     hero: {
-      badge: '为真实访客与日常团队打造的智能数字标牌',
+      badge: 'AI 赋能数字标牌 • AI 助手 + 程序化人脸分析 (FA)',
       titleStart: '恰当信息，',
-      titleHighlight: '恰当时刻，零困惑。',
+      titleHighlight: '恰当时刻，AI 驱动。',
       subtitle:
-        '让患者不再迷路、让咖啡顾客免排长队、终结会议室冲突，并让非技术团队几秒钟即可更新所有屏幕。',
+        '为真实场景打造的 AI 赋能平台：通过 AI Co-Pilot 语音管理屏幕，借助匿名端侧 Face Analytics (FA) 自动触发匹配广告，几秒即可更新大厅内容。',
       ctaPrimary: '查看行业方案',
       ctaSecondary: '看看有多简单',
       ctaQuote: '预约免费演示',

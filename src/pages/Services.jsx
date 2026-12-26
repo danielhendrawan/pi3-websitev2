@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { CheckCircle2, ArrowUpRight, ArrowRight } from 'lucide-react';
 import { useLang } from '../context/LangContext';
 import { Reveal } from '../components/Reveal';
+import { PageVisualBanner } from '../components/PageVisualBanner';
 import { DeviceFrame } from '../components/DeviceFrame';
 import { ADDON_SERVICES } from '../data/showcaseData';
 
@@ -20,6 +21,13 @@ export default function Services({ onZoom }) {
 
       <section className="section section-subtle">
         <div className="container" style={{ display: 'flex', flexDirection: 'column', gap: 36 }}>
+          <PageVisualBanner
+            src="/lifestyle/page_services_pharmacy.webp"
+            alt="Modern pharmacy and service counter powered by Pi3 add-ons"
+            eyebrow={lang === 'id' ? 'Satu Ekosistem Terpadu' : lang === 'zh' ? '一体化生态模块' : 'One Unified Experience'}
+            title={lang === 'id' ? 'Aktifkan Layanan Interaktif Sesuai Alur Bisnis Anda' : lang === 'zh' ? '围绕业务流程按需启用交互模块' : 'Plug In Real Operational Workflows, Not Clutter'}
+            desc={lang === 'id' ? 'Dari apotek & klinik hingga kafe dan lobi kantor — semua layanan berbagi media, layar, dan tim yang sama.' : lang === 'zh' ? '从药房诊所到咖啡厅与办公大堂，所有模块共享素材与屏幕。' : 'From pharmacies and clinics to cafés and offices, every interactive service shares your media library, screens, and staff permissions.'}
+          />
           {ADDON_SERVICES.map((svc, idx) => (
             <Reveal key={svc.id} delay={idx * 0.02}>
               <div className="card" style={{ padding: '32px' }}>
