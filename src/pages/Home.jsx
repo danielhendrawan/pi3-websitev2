@@ -4,12 +4,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowRight,
   ArrowUpRight,
-  Stethoscope,
-  Coffee,
-  Building2,
-  ShoppingBag,
-  Landmark,
-  Compass,
   WifiOff,
   ShieldCheck,
   Globe2,
@@ -24,7 +18,7 @@ import {
 } from 'lucide-react';
 import { useLang } from '../context/LangContext';
 import { Reveal } from '../components/Reveal';
-import { AnimatedCounter } from '../components/AnimatedCounter';
+import { StrengthsCarousel } from '../components/StrengthsCarousel';
 import { HeroCarousel } from '../components/HeroCarousel';
 import { AiEnablerSection } from '../components/AiEnablerSection';
 import { AndroidCmsSection } from '../components/AndroidCmsSection';
@@ -32,21 +26,17 @@ import { SyncDisplaySection } from '../components/SyncDisplaySection';
 import { TrustedClientsStrip } from '../components/TrustedClientsStrip';
 import { CMS_PORTAL_URL } from '../data/showcaseData';
 import {
-  VERTICAL_MARKETS,
   HUMAN_MOMENTS,
   EASE_WORKFLOWS,
   LIVE_DEMOS,
 } from '../data/verticalsData';
 
-const VERTICAL_ICONS = { Stethoscope, Coffee, Building2, ShoppingBag, Landmark, Compass };
 const EASE_ICONS = { LayoutTemplate, Sparkles, Send };
 
 export default function Home({ onZoom }) {
   const { lang, t } = useLang();
-  const [verticalId, setVerticalId] = useState(VERTICAL_MARKETS[0].id);
   const [easeMode, setEaseMode] = useState('sheets');
 
-  const activeVertical = VERTICAL_MARKETS.find((v) => v.id === verticalId) || VERTICAL_MARKETS[0];
   const activeEaseMode = t.ease.modes.find((m) => m.id === easeMode) || t.ease.modes[0];
 
   const easePreviewMap = {
@@ -76,288 +66,17 @@ export default function Home({ onZoom }) {
 
   return (
     <div>
-      {/* 1. 12-SLIDE GENERAL + INDUSTRY HERO CAROUSEL */}
-      <HeroCarousel generalHeroImg="/lifestyle/hero_general_overview.webp" />
+      {/* 1. 10-STRENGTH POINTS HERO CAROUSEL */}
+      <StrengthsCarousel />
 
       {/* 1b. TRUSTED BY REAL ENTERPRISE CLIENTS */}
       <TrustedClientsStrip />
 
-      {/* 2. OUTCOME KPI STRIP */}
-      <section className="section-sm section-white">
-        <div className="container">
-          <div className="grid-4" style={{ gap: 18 }}>
-            {t.kpis.map((item, i) => (
-              <Reveal key={item.label} delay={i * 0.05}>
-                <div
-                  style={{
-                    padding: '22px 18px',
-                    borderRadius: 16,
-                    background: '#f8fafc',
-                    border: '1px solid var(--border)',
-                    textAlign: 'center',
-                    height: '100%',
-                  }}
-                >
-                  <div
-                    className="text-gradient"
-                    style={{
-                      fontFamily: 'var(--font-display)',
-                      fontSize: 'clamp(2rem, 3vw, 2.5rem)',
-                      fontWeight: 800,
-                      lineHeight: 1.05,
-                      marginBottom: 6,
-                    }}
-                  >
-                    <AnimatedCounter value={item.value} suffix={item.suffix} />
-                  </div>
-                  <div style={{ fontWeight: 700, fontSize: '0.94rem', color: 'var(--text-primary)' }}>
-                    {item.label}
-                  </div>
-                  <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: 4 }}>
-                    {item.sub}
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 2b. AI ENABLER: PROGRAMMATIC FA + AI CO-PILOT */}
+      {/* 2. AI ENABLER: PROGRAMMATIC FA + AI CO-PILOT */}
       <AiEnablerSection onZoom={onZoom} aiBannerImg="/lifestyle/ai_programmatic_fa.webp" />
 
-      {/* 3. INTERACTIVE VERTICAL MARKET SELECTOR (HUMAN + OUTCOME FIRST) */}
-      <section id="verticals" className="section section-subtle">
-        <div className="container">
-          <Reveal className="section-head">
-            <span className="eyebrow">{t.verticals.eyebrow}</span>
-            <h2>{t.verticals.title}</h2>
-            <p>{t.verticals.subtitle}</p>
-          </Reveal>
-
-          {/* 6 Vertical Tabs */}
-          <div
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              justifyContent: 'center',
-              gap: 10,
-              marginBottom: 32,
-            }}
-          >
-            {VERTICAL_MARKETS.map((v) => {
-              const Icon = VERTICAL_ICONS[v.icon] || Building2;
-              const active = v.id === verticalId;
-              return (
-                <button
-                  key={v.id}
-                  type="button"
-                  onClick={() => setVerticalId(v.id)}
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: 8,
-                    padding: '10px 18px',
-                    borderRadius: 999,
-                    border: `1.5px solid ${active ? v.color : 'var(--border)'}`,
-                    background: active ? v.color : '#ffffff',
-                    color: active ? '#ffffff' : 'var(--text-secondary)',
-                    fontWeight: 600,
-                    fontSize: '0.88rem',
-                    cursor: 'pointer',
-                    boxShadow: active ? `0 10px 24px ${v.color}30` : 'var(--shadow-xs)',
-                    transition: 'all 0.2s ease',
-                  }}
-                >
-                  <Icon size={16} />
-                  {v.label[lang] || v.label.en}
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Active Vertical Story Card */}
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeVertical.id}
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.28 }}
-              className="card"
-              style={{
-                padding: 'clamp(22px, 3vw, 36px)',
-                background: '#ffffff',
-                border: '1px solid var(--border-strong)',
-              }}
-            >
-              <div
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1.08fr)',
-                  gap: 32,
-                  alignItems: 'center',
-                }}
-                className="vertical-split"
-              >
-                {/* Story Text */}
-                <div>
-                  <span
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: 6,
-                      padding: '5px 12px',
-                      borderRadius: 999,
-                      fontSize: '0.75rem',
-                      fontWeight: 700,
-                      background: activeVertical.accentBg,
-                      color: activeVertical.color,
-                      marginBottom: 14,
-                    }}
-                  >
-                    {activeVertical.label[lang] || activeVertical.label.en}
-                  </span>
-
-                  <h3 style={{ fontSize: 'clamp(1.55rem, 2.5vw, 2.1rem)', fontWeight: 800, marginBottom: 18, lineHeight: 1.18 }}>
-                    {activeVertical.headline[lang] || activeVertical.headline.en}
-                  </h3>
-
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 14, marginBottom: 22 }}>
-                    <div style={{ padding: '12px 16px', borderRadius: 12, background: '#f8fafc', borderLeft: `3px solid ${activeVertical.color}` }}>
-                      <div style={{ fontSize: '0.72rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em', color: 'var(--text-muted)', marginBottom: 3 }}>
-                        {t.verticals.painLabel}
-                      </div>
-                      <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
-                        {activeVertical.pain[lang] || activeVertical.pain.en}
-                      </p>
-                    </div>
-
-                    <div style={{ padding: '0 4px' }}>
-                      <div style={{ fontSize: '0.72rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em', color: activeVertical.color, marginBottom: 4 }}>
-                        {t.verticals.solutionLabel}
-                      </div>
-                      <p style={{ fontSize: '0.95rem', color: 'var(--text-primary)', lineHeight: 1.62 }}>
-                        {activeVertical.solution[lang] || activeVertical.solution.en}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Plain Outcomes */}
-                  <div className="grid-3" style={{ gap: 10, marginBottom: 24 }}>
-                    {activeVertical.outcomes.map((out) => (
-                      <div
-                        key={out.label.en}
-                        style={{
-                          padding: '12px 10px',
-                          borderRadius: 12,
-                          background: activeVertical.accentBg,
-                          textAlign: 'center',
-                        }}
-                      >
-                        <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: '1.15rem', color: activeVertical.color }}>
-                          {out.value}
-                        </div>
-                        <div style={{ fontSize: '0.74rem', color: 'var(--text-secondary)', fontWeight: 500, lineHeight: 1.35, marginTop: 2 }}>
-                          {out.label[lang] || out.label.en}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-                    {activeVertical.liveDemoUrl.startsWith('https://www.') ? (
-                      <Link to="/templates" className="btn btn-primary">
-                        {activeVertical.liveDemoLabel[lang] || activeVertical.liveDemoLabel.en} <ArrowRight size={15} />
-                      </Link>
-                    ) : (
-                      <a href={activeVertical.liveDemoUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-                        {activeVertical.liveDemoLabel[lang] || activeVertical.liveDemoLabel.en} <ArrowUpRight size={15} />
-                      </a>
-                    )}
-                    {activeVertical.extraDemoUrl && (
-                      <a href={activeVertical.extraDemoUrl} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
-                        {activeVertical.extraDemoLabel[lang] || activeVertical.extraDemoLabel.en} <ArrowUpRight size={14} />
-                      </a>
-                    )}
-                  </div>
-                </div>
-
-                {/* Human Interaction Photo + Live Screen PiP */}
-                <div style={{ position: 'relative' }}>
-                  <div
-                    className="zoomable-wrap"
-                    onClick={() => onZoom({ src: activeVertical.photo, alt: activeVertical.headline[lang] || activeVertical.headline.en })}
-                    style={{
-                      borderRadius: 20,
-                      overflow: 'hidden',
-                      border: '1px solid var(--border)',
-                      boxShadow: 'var(--shadow-md)',
-                      aspectRatio: '16 / 10',
-                      cursor: 'zoom-in',
-                    }}
-                  >
-                    <img
-                      src={activeVertical.photo}
-                      alt={activeVertical.label[lang] || activeVertical.label.en}
-                      className="zoomable-img"
-                      style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                    />
-                  </div>
-
-                  {/* Real Pi3 Screen Picture-in-Picture */}
-                  <div
-                    className="vertical-pip zoomable-wrap"
-                    onClick={() => onZoom({ src: activeVertical.liveScreenImg, alt: `${activeVertical.label.en} — Live Pi3 Screen` })}
-                    style={{
-                      position: 'absolute',
-                      right: 14,
-                      bottom: -18,
-                      width: '40%',
-                      minWidth: 165,
-                      borderRadius: 12,
-                      overflow: 'hidden',
-                      background: '#0f172a',
-                      padding: 4,
-                      boxShadow: 'var(--shadow-lg)',
-                      border: '2px solid #ffffff',
-                      cursor: 'zoom-in',
-                    }}
-                  >
-                    <img
-                      src={activeVertical.liveScreenImg}
-                      alt={`${activeVertical.label.en} real screen`}
-                      style={{ width: '100%', height: 'auto', borderRadius: 8, display: 'block' }}
-                    />
-                    <span
-                      style={{
-                        position: 'absolute',
-                        top: 8,
-                        left: 8,
-                        background: 'rgba(15,23,42,0.78)',
-                        color: '#fff',
-                        fontSize: '0.62rem',
-                        fontWeight: 700,
-                        padding: '2px 7px',
-                        borderRadius: 999,
-                      }}
-                    >
-                      REAL SCREEN
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          </AnimatePresence>
-
-          <style>{`
-            @media (max-width: 960px) {
-              .vertical-split { grid-template-columns: minmax(0, 1fr) !important; }
-              .vertical-pip { display: none !important; }
-            }
-          `}</style>
-        </div>
-      </section>
+      {/* 3. SOLUTIONS BY INDUSTRY (12-SLIDE CAROUSEL MOVED FROM TOP) */}
+      <HeroCarousel generalHeroImg="/lifestyle/hero_general_overview.webp" asSection />
 
       {/* 4. REAL PEOPLE, REAL MOMENTS GALLERY */}
       <section className="section section-white">

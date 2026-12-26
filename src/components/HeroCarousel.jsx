@@ -92,9 +92,28 @@ const GENERAL_COPY = {
   },
 };
 
-export function HeroCarousel({ generalHeroImg }) {
+const SECTION_HEAD = {
+  en: {
+    eyebrow: 'Solutions by Industry',
+    title: 'Pick Your Space. See How People Use It Every Day.',
+    subtitle: 'Swipe through 11 industries or jump straight to your space to explore real outcomes and live demos.',
+  },
+  id: {
+    eyebrow: 'Solusi per Industri',
+    title: 'Pilih Ruang Anda. Lihat Cara Tim Menggunakannya Setiap Hari.',
+    subtitle: 'Geser 11 industri atau langsung pilih bidang Anda untuk melihat manfaat nyata dan demo interaktif.',
+  },
+  zh: {
+    eyebrow: '行业解决方案',
+    title: '选择您的场景，看看每天如何轻松使用。',
+    subtitle: '滑动浏览 11 大行业，或直达您的行业查看真实成效与在线演示。',
+  },
+};
+
+export function HeroCarousel({ generalHeroImg, asSection = false }) {
   const { lang } = useLang();
   const g = GENERAL_COPY[lang] || GENERAL_COPY.en;
+  const sh = SECTION_HEAD[lang] || SECTION_HEAD.en;
 
   // Build 12 slides: 1 General + 11 Industries
   const slides = [
@@ -180,20 +199,29 @@ export function HeroCarousel({ generalHeroImg }) {
 
   return (
     <section
+      id={asSection ? 'verticals' : undefined}
       onMouseEnter={() => setHoverPaused(true)}
       onMouseLeave={() => setHoverPaused(false)}
       style={{
         position: 'relative',
-        padding: '38px 0 42px',
+        padding: asSection ? '76px 0 68px' : '38px 0 42px',
         background: active.isGeneral
           ? 'var(--grad-soft-mesh), #ffffff'
           : `linear-gradient(135deg, ${active.bg} 0%, #ffffff 55%, #f8fafc 100%)`,
+        borderTop: asSection ? '1px solid var(--border)' : 'none',
         borderBottom: '1px solid var(--border)',
         overflow: 'hidden',
         transition: 'background 0.45s ease',
       }}
     >
       <div className="container">
+        {asSection && (
+          <div className="section-head" style={{ marginBottom: 42 }}>
+            <span className="eyebrow">{sh.eyebrow}</span>
+            <h2>{sh.title}</h2>
+            <p>{sh.subtitle}</p>
+          </div>
+        )}
         <AnimatePresence mode="wait">
           <motion.div
             key={`${active.id}-${lang}`}
@@ -234,28 +262,55 @@ export function HeroCarousel({ generalHeroImg }) {
               </div>
 
               {active.isGeneral ? (
-                <h1
-                  style={{
-                    fontSize: 'clamp(2.3rem, 4.3vw, 3.7rem)',
-                    fontWeight: 800,
-                    lineHeight: 1.08,
-                    marginBottom: 16,
-                  }}
-                >
-                  {active.titleStart}{' '}
-                  <span className="text-gradient">{active.titleHighlight}</span>
-                </h1>
+                asSection ? (
+                  <h2
+                    style={{
+                      fontSize: 'clamp(2.05rem, 3.6vw, 3.1rem)',
+                      fontWeight: 800,
+                      lineHeight: 1.1,
+                      marginBottom: 16,
+                    }}
+                  >
+                    {active.titleStart}{' '}
+                    <span className="text-gradient">{active.titleHighlight}</span>
+                  </h2>
+                ) : (
+                  <h1
+                    style={{
+                      fontSize: 'clamp(2.3rem, 4.3vw, 3.7rem)',
+                      fontWeight: 800,
+                      lineHeight: 1.08,
+                      marginBottom: 16,
+                    }}
+                  >
+                    {active.titleStart}{' '}
+                    <span className="text-gradient">{active.titleHighlight}</span>
+                  </h1>
+                )
               ) : (
-                <h1
-                  style={{
-                    fontSize: 'clamp(2.15rem, 3.9vw, 3.35rem)',
-                    fontWeight: 800,
-                    lineHeight: 1.1,
-                    marginBottom: 16,
-                  }}
-                >
-                  {active.headline}
-                </h1>
+                asSection ? (
+                  <h2
+                    style={{
+                      fontSize: 'clamp(1.95rem, 3.3vw, 2.85rem)',
+                      fontWeight: 800,
+                      lineHeight: 1.12,
+                      marginBottom: 16,
+                    }}
+                  >
+                    {active.headline}
+                  </h2>
+                ) : (
+                  <h1
+                    style={{
+                      fontSize: 'clamp(2.15rem, 3.9vw, 3.35rem)',
+                      fontWeight: 800,
+                      lineHeight: 1.1,
+                      marginBottom: 16,
+                    }}
+                  >
+                    {active.headline}
+                  </h1>
+                )
               )}
 
               <p
