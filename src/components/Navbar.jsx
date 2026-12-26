@@ -16,10 +16,21 @@ import {
   Car,
   Plane,
   LayoutGrid,
+  Utensils,
+  CalendarCheck,
+  Coins,
+  Users,
+  Compass,
+  CalendarDays,
+  Newspaper,
+  MonitorPlay,
+  Sparkles,
+  Package,
 } from 'lucide-react';
 import { useLang } from '../context/LangContext';
 import { CMS_PORTAL_URL } from '../data/showcaseData';
 import { INDUSTRIES } from '../data/industriesData';
+import { PRODUCTS, PRODUCTS_COPY } from '../data/productsData';
 
 const ICON_MAP = {
   Coffee,
@@ -33,15 +44,29 @@ const ICON_MAP = {
   Car,
   Plane,
   LayoutGrid,
+  Utensils,
+  CalendarCheck,
+  Coins,
+  Users,
+  Compass,
+  CalendarDays,
+  Newspaper,
+  MonitorPlay,
+  Sparkles,
+  Package,
 };
 
 export function Navbar() {
   const { lang, setLang, t } = useLang();
+  const prodCopy = PRODUCTS_COPY[lang] || PRODUCTS_COPY.en;
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [indOpen, setIndOpen] = useState(false);
+  const [prodOpen, setProdOpen] = useState(false);
   const [mobIndOpen, setMobIndOpen] = useState(false);
+  const [mobProdOpen, setMobProdOpen] = useState(false);
   const ddRef = useRef(null);
+  const prodRef = useRef(null);
   const location = useLocation();
 
   useEffect(() => {
@@ -53,22 +78,25 @@ export function Navbar() {
   useEffect(() => {
     setOpen(false);
     setIndOpen(false);
+    setProdOpen(false);
   }, [location.pathname]);
 
   useEffect(() => {
     const onClickOut = (e) => {
       if (ddRef.current && !ddRef.current.contains(e.target)) setIndOpen(false);
+      if (prodRef.current && !prodRef.current.contains(e.target)) setProdOpen(false);
     };
     document.addEventListener('mousedown', onClickOut);
     return () => document.removeEventListener('mousedown', onClickOut);
   }, []);
 
   const isIndustryActive = location.pathname.startsWith('/solutions');
+  const isProductsActive = location.pathname.startsWith('/products');
 
+  // Note: Compare menu intentionally removed from top nav (still accessible via /compare & footer)
   const otherLinks = [
     { to: '/how-it-works', label: t.nav.howItWorks },
     { to: '/clients', label: t.nav.clients },
-    { to: '/compare', label: t.nav.compare },
     { to: '/pricing', label: t.nav.pricing },
     { to: '/for-it', label: t.nav.forIt },
   ];
@@ -88,7 +116,7 @@ export function Navbar() {
           <div
             ref={ddRef}
             style={{ position: 'relative' }}
-            onMouseEnter={() => setIndOpen(true)}
+            onMouseEnter={() => { setIndOpen(true); setProdOpen(false); }}
             onMouseLeave={() => setIndOpen(false)}
           >
             <button
@@ -195,6 +223,117 @@ export function Navbar() {
             )}
           </div>
 
+          {/* By Products Mega-Dropdown */}
+          <div
+            ref={prodRef}
+            style={{ position: 'relative' }}
+            onMouseEnter={() => { setProdOpen(true); setIndOpen(false); }}
+            onMouseLeave={() => setProdOpen(false)}
+          >
+            <button
+              type="button"
+              className={`nav-link ${isProductsActive ? 'active' : ''}`}
+              onClick={() => setProdOpen(true)}
+              style={{
+                border: 'none',
+                background: isProductsActive ? 'var(--bg-tint-blue)' : 'transparent',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 4,
+                cursor: 'pointer',
+              }}
+              aria-expanded={prodOpen}
+            >
+              {prodCopy.menuLabel}
+              <ChevronDown
+                size={14}
+                style={{
+                  transform: prodOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+                  transition: 'transform 0.18s ease',
+                }}
+              />
+            </button>
+
+            {prodOpen && (
+              <div
+                style={{
+                  position: 'absolute',
+                  top: '100%',
+                  left: -40,
+                  paddingTop: 10,
+                  zIndex: 200,
+                }}
+              >
+                <div
+                  style={{
+                    width: 640,
+                    background: '#ffffff',
+                    border: '1px solid var(--border-strong)',
+                    borderRadius: 18,
+                    boxShadow: '0 24px 60px rgba(15, 23, 42, 0.14)',
+                    padding: 14,
+                  }}
+                >
+                  <div
+                    style={{
+                      display: 'grid',
+                      gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+                      gap: 4,
+                    }}
+                  >
+                    {PRODUCTS.map((prod) => {
+                      const Icon = ICON_MAP[prod.icon] || Package;
+                      return (
+                        <Link
+                          key={prod.slug}
+                          to={`/products/${prod.slug}`}
+                          onClick={() => setProdOpen(false)}
+                          className="nav-dd-item"
+                        >
+                          <span
+                            style={{
+                              width: 32,
+                              height: 32,
+                              borderRadius: 9,
+                              background: prod.bg,
+                              color: prod.color,
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              flexShrink: 0,
+                            }}
+                          >
+                            <Icon size={16} />
+                          </span>
+                          <div style={{ minWidth: 0 }}>
+                            <div style={{ fontWeight: 700, fontSize: '0.84rem', color: 'var(--text-primary)', lineHeight: 1.2 }}>
+                              {prod.label[lang] || prod.label.en}
+                            </div>
+                            <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                              {prod.short[lang] || prod.short.en}
+                            </div>
+                          </div>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                  <div style={{ borderTop: '1px solid var(--border)', marginTop: 10, paddingTop: 10, display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingInline: 8 }}>
+                    <span style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>
+                      {prodCopy.playbookCount}
+                    </span>
+                    <Link
+                      to="/products"
+                      onClick={() => setProdOpen(false)}
+                      style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--blue-600)' }}
+                    >
+                      {prodCopy.viewAll}
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+
           {otherLinks.map((item) => (
             <NavLink
               key={item.to}
@@ -294,6 +433,38 @@ export function Navbar() {
               {INDUSTRIES.map((ind) => (
                 <Link key={ind.slug} to={`/solutions/${ind.slug}`} style={{ padding: '7px 10px', fontSize: '0.84rem', color: 'var(--text-secondary)', fontWeight: 500 }}>
                   {ind.label[lang] || ind.label.en}
+                </Link>
+              ))}
+            </div>
+          )}
+
+          {/* Expandable 10 Products */}
+          <button
+            type="button"
+            onClick={() => setMobProdOpen((v) => !v)}
+            className={`nav-link ${isProductsActive ? 'active' : ''}`}
+            style={{
+              border: 'none',
+              background: isProductsActive ? 'var(--bg-tint-blue)' : 'transparent',
+              padding: '10px 14px',
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              cursor: 'pointer',
+              textAlign: 'left',
+            }}
+          >
+            <span>{prodCopy.menuLabel} (10)</span>
+            <ChevronDown size={16} style={{ transform: mobProdOpen ? 'rotate(180deg)' : 'rotate(0deg)', transition: 'transform 0.2s ease' }} />
+          </button>
+          {mobProdOpen && (
+            <div style={{ paddingLeft: 14, display: 'flex', flexDirection: 'column', gap: 4, borderLeft: '2px solid var(--border)', marginLeft: 14 }}>
+              <Link to="/products" style={{ padding: '7px 10px', fontSize: '0.84rem', fontWeight: 700, color: 'var(--blue-600)' }}>
+                {lang === 'id' ? 'Semua 10 Produk' : lang === 'zh' ? '全部 10 款产品' : 'All 10 Products'}
+              </Link>
+              {PRODUCTS.map((prod) => (
+                <Link key={prod.slug} to={`/products/${prod.slug}`} style={{ padding: '7px 10px', fontSize: '0.84rem', color: 'var(--text-secondary)', fontWeight: 500 }}>
+                  {prod.label[lang] || prod.label.en}
                 </Link>
               ))}
             </div>
