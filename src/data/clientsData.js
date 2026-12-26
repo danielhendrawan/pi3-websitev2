@@ -8,7 +8,7 @@ export const CLIENTS = [
     color: '#dc2626',
     bg: '#fef2f2',
     orientation: 'portrait',
-    img: '/clients/client_antara.webp',
+    img: '/client-photos/client_antara.webp',
     sector: { en: 'Media & Public Space', id: 'Media & Ruang Publik', zh: '媒体与公共空间' },
     solution: {
       en: 'Kiosk Information & FA Advertising Engine',
@@ -34,7 +34,7 @@ export const CLIENTS = [
     color: '#d97706',
     bg: '#fffbeb',
     orientation: 'landscape',
-    img: '/clients/client_sambal_bakar.webp',
+    img: '/client-photos/client_sambal_bakar.webp',
     sector: { en: 'F&B / Culinary Chain', id: 'F&B / Kuliner', zh: '餐饮连锁' },
     solution: {
       en: 'Digital Menu Board',
@@ -60,7 +60,7 @@ export const CLIENTS = [
     color: '#1d4ed8',
     bg: '#eff6ff',
     orientation: 'landscape',
-    img: '/clients/client_uob.webp',
+    img: '/client-photos/client_uob.webp',
     sector: { en: 'Banking & Financial', id: 'Perbankan & Keuangan', zh: '银行与金融' },
     solution: {
       en: 'Public Information Display — Kiosk, Videotron & Display',
@@ -86,7 +86,7 @@ export const CLIENTS = [
     color: '#0284c7',
     bg: '#f0f9ff',
     orientation: 'portrait',
-    img: '/clients/client_danone.webp',
+    img: '/client-photos/client_danone.webp',
     sector: { en: 'Corporate / FMCG', id: 'Korporat / FMCG', zh: '企业办公 / 快消' },
     solution: {
       en: 'Public Information Display on Display',
@@ -112,7 +112,7 @@ export const CLIENTS = [
     color: '#0d9488',
     bg: '#f0fdfa',
     orientation: 'portrait',
-    img: '/clients/client_bni.webp',
+    img: '/client-photos/client_bni.webp',
     sector: { en: 'Banking & Financial', id: 'Perbankan & Keuangan', zh: '银行与金融' },
     solution: {
       en: 'Public Information Display on Kiosk',
