@@ -29,6 +29,7 @@ import { Reveal } from '../components/Reveal';
 import { AnimatedCounter } from '../components/AnimatedCounter';
 import { AiEnablerSection } from '../components/AiEnablerSection';
 import { AndroidCmsSection } from '../components/AndroidCmsSection';
+import { TrustedClientsStrip } from '../components/TrustedClientsStrip';
 import { CMS_PORTAL_URL } from '../data/showcaseData';
 import {
   LIFESTYLE,
@@ -260,6 +261,9 @@ export default function Home({ onZoom }) {
           }
         `}</style>
       </section>
+
+      {/* 1b. TRUSTED BY REAL ENTERPRISE CLIENTS */}
+      <TrustedClientsStrip />
 
       {/* 2. OUTCOME KPI STRIP */}
       <section className="section-sm section-white">

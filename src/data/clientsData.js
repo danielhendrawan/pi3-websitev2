@@ -1,0 +1,142 @@
+// Real enterprise client deployments powered by Pi3 by Panelo
+
+export const CLIENTS = [
+  {
+    id: 'lkbn-antara',
+    name: 'LKBN Antara',
+    category: 'media',
+    color: '#dc2626',
+    bg: '#fef2f2',
+    orientation: 'portrait',
+    img: '/clients/client_antara.webp',
+    sector: { en: 'Media & Public Space', id: 'Media & Ruang Publik', zh: '媒体与公共空间' },
+    solution: {
+      en: 'Kiosk Information & FA Advertising Engine',
+      id: 'Kiosk Information & FA Advertising Engine',
+      zh: '资讯终端与 FA 人脸识别广告引擎',
+    },
+    headline: {
+      en: 'Live News Feeds & Smarter Audience Advertising in Public Lounges',
+      id: 'Siaran Berita Terkini & Iklan Cerdas di Ruang Tunggu Publik',
+      zh: '公共休息区实时新闻播报与智能受众广告',
+    },
+    story: {
+      en: 'Dual-screen freestanding kiosks bring breaking news on the top display and curated photojournalism below — paired with an integrated Face Analytics (FA) camera to serve relevant, anonymous programmatic ads.',
+      id: 'Kiosk dual-screen menayangkan berita terkini di layar atas dan foto jurnalistik di layar bawah — dilengkapi kamera Face Analytics (FA) terintegrasi untuk menayangkan iklan programmatic yang relevan secara anonim.',
+      zh: '双屏立式终端上方呈现实时新闻、下方展示新闻图片，并内置 FA 人脸分析摄像头，匿名匹配更相关的程序化广告。',
+    },
+    tags: ['Kiosk Information', 'FA Advertising Engine', 'Dual-Screen Sync', 'Airport / Public Lounge'],
+  },
+  {
+    id: 'sambal-bakar',
+    name: 'Sambal Bakar',
+    category: 'fnb',
+    color: '#d97706',
+    bg: '#fffbeb',
+    orientation: 'landscape',
+    img: '/clients/client_sambal_bakar.webp',
+    sector: { en: 'F&B / Culinary Chain', id: 'F&B / Kuliner', zh: '餐饮连锁' },
+    solution: {
+      en: 'Digital Menu Board',
+      id: 'Digital Menu Board',
+      zh: '数字菜单屏',
+    },
+    headline: {
+      en: 'High-Impact Promo Menus Above Busy Open-Air Counters',
+      id: 'Menu Promo Terang & Tajam di Atas Konter Kasir Ramai',
+      zh: '明亮醒目的促销菜单屏，助力高效点餐',
+    },
+    story: {
+      en: 'Three synchronized hanging menu screens showcase best-selling combo packages clearly across the dining area — letting store managers refresh prices and promos without re-printing banners.',
+      id: 'Tiga layar menu gantung menampilkan paket favorit secara jelas di seluruh area makan — memudahkan tim memperbarui harga dan promo tanpa cetak ulang banner.',
+      zh: '三块吊装联屏清晰展示热卖套餐组合，门店可随时更新价格与活动，告别反复印刷海报。',
+    },
+    tags: ['Digital Menu Board', 'Multi-Screen Counter', 'Instant Promo Updates'],
+  },
+  {
+    id: 'uob-bank',
+    name: 'UOB Bank',
+    category: 'banking',
+    color: '#1d4ed8',
+    bg: '#eff6ff',
+    orientation: 'landscape',
+    img: '/clients/client_uob.webp',
+    sector: { en: 'Banking & Financial', id: 'Perbankan & Keuangan', zh: '银行与金融' },
+    solution: {
+      en: 'Public Information Display — Kiosk, Videotron & Display',
+      id: 'Public Information Display — Kiosk, Videotron & Display',
+      zh: '公共信息屏（终端机、LED 大屏与显示屏）',
+    },
+    headline: {
+      en: 'Consistent Campaign Messaging Across Every Branch Format',
+      id: 'Pesan Kampanye Seragam di Kiosk, Videotron & Layar Cabang',
+      zh: '跨终端、LED 大屏与分行屏幕的统一品牌传播',
+    },
+    story: {
+      en: 'From overhead dual branch displays showcasing overseas transaction promos to standing kiosks and large videotrons, Pi3 keeps financial campaigns aligned across multiple screen formats from one console.',
+      id: 'Dari dual display cabang yang menayangkan promo transaksi luar negeri hingga kiosk berdiri dan videotron besar, Pi3 menjaga kampanye perbankan tetap seragam dari satu kendali pusat.',
+      zh: '从展示海外交易优惠的分行双屏，到立式终端与大型 LED 屏，Pi3 让多格式屏幕统一受控。',
+    },
+    tags: ['Kiosk', 'Videotron', 'Branch Display', 'Centralized Campaigns'],
+  },
+  {
+    id: 'danone',
+    name: 'Danone',
+    category: 'corporate',
+    color: '#0284c7',
+    bg: '#f0f9ff',
+    orientation: 'portrait',
+    img: '/clients/client_danone.webp',
+    sector: { en: 'Corporate / FMCG', id: 'Korporat / FMCG', zh: '企业办公 / 快消' },
+    solution: {
+      en: 'Public Information Display on Display',
+      id: 'Public Information Display on Display',
+      zh: '办公区公共信息显示屏',
+    },
+    headline: {
+      en: 'Engaging Internal Communications & Security Awareness',
+      id: 'Komunikasi Internal & Edukasi Keamanan Karyawan yang Jelas',
+      zh: '生动清晰的企业内部通知与信息安全宣导',
+    },
+    story: {
+      en: 'Framed portrait displays turn office corridors into active communication channels — delivering eye-catching IT security reminders and internal service guidance without paper posters. (Internal contact details softly blurred for privacy.)',
+      id: 'Layar portrait terbingkai mengubah koridor kantor menjadi kanal komunikasi aktif — menyampaikan kampanye keamanan IT dan panduan layanan internal tanpa poster kertas. (Kontak internal disamarkan untuk privasi.)',
+      zh: '竖屏信息终端让办公走廊成为高效沟通阵地——无纸化传播 IT 安全宣导与内部服务指引。（内部联系方式已模糊处理以保护隐私。）',
+    },
+    tags: ['Public Information Display', 'Portrait Signage', 'Internal Comms'],
+  },
+  {
+    id: 'bni-bank',
+    name: 'BNI Bank',
+    category: 'banking',
+    color: '#0d9488',
+    bg: '#f0fdfa',
+    orientation: 'portrait',
+    img: '/clients/client_bni.webp',
+    sector: { en: 'Banking & Financial', id: 'Perbankan & Keuangan', zh: '银行与金融' },
+    solution: {
+      en: 'Public Information Display on Kiosk',
+      id: 'Public Information Display on Kiosk',
+      zh: '自助终端公共信息展示',
+    },
+    headline: {
+      en: 'Modern Branch Welcome Combining Video, Web & Live Ticker',
+      id: 'Sambutan Cabang Modern dengan Video, Portal Web & Running Text',
+      zh: '融合视频、网页与跑马灯的现代网点迎宾终端',
+    },
+    story: {
+      en: 'Branded freestanding portrait kiosks greet customers with educational videos, live digital banking web portals, and scrolling welcome tickers in one sleek vertical canvas.',
+      id: 'Kiosk berdiri ber-logo BNI menyambut nasabah dengan video edukasi, portal layanan digital, dan running text sambutan dalam satu kanvas vertikal yang rapi.',
+      zh: '带品牌标识的立式竖屏终端在同一画布内融合宣教视频、数字银行门户与滚动欢迎字幕。',
+    },
+    tags: ['Kiosk Display', 'Video + Web + Ticker', 'Branch Self-Service'],
+  },
+];
+
+export const CLIENT_CATEGORIES = [
+  { id: 'all', label: { en: 'All Clients (5)', id: 'Semua Klien (5)', zh: '全部客户 (5)' } },
+  { id: 'banking', label: { en: 'Banking (2)', id: 'Perbankan (2)', zh: '银行 (2)' } },
+  { id: 'media', label: { en: 'Media & Public (1)', id: 'Media & Publik (1)', zh: '媒体与公共 (1)' } },
+  { id: 'fnb', label: { en: 'F&B (1)', id: 'F&B (1)', zh: '餐饮 (1)' } },
+  { id: 'corporate', label: { en: 'Corporate (1)', id: 'Korporat (1)', zh: '企业 (1)' } },
+];

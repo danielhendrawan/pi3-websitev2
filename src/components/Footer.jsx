@@ -33,8 +33,8 @@ export function Footer() {
             <ul>
               <li><Link to="/solutions">{t.nav.solutions}</Link></li>
               <li><Link to="/how-it-works">{t.nav.howItWorks}</Link></li>
+              <li><Link to="/clients">{t.nav.clients}</Link></li>
               <li><Link to="/compare">{t.nav.compare}</Link></li>
-              <li><Link to="/templates">{t.nav.templates}</Link></li>
               <li><Link to="/pricing">{t.nav.pricing}</Link></li>
             </ul>
           </div>

@@ -23,6 +23,7 @@ export function Navbar() {
   const links = [
     { to: '/solutions', label: t.nav.solutions },
     { to: '/how-it-works', label: t.nav.howItWorks },
+    { to: '/clients', label: t.nav.clients },
     { to: '/compare', label: t.nav.compare },
     { to: '/pricing', label: t.nav.pricing },
     { to: '/for-it', label: t.nav.forIt },
