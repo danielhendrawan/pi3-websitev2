@@ -292,7 +292,7 @@ export const ADDON_SERVICES = [
     publicImg: '/showcase/34_room_door_display.webp',
     extraImg: '/showcase/33_room_booking_calendar.webp',
     publicFrame: 'tv',
-    liveUrl: 'https://pi3.panelo.co/?roomDisplay=1',
+    liveUrl: 'https://pi3.panelo.co/?roomDisplay=PMC-R301',
   },
   {
     id: 'menu-board',
