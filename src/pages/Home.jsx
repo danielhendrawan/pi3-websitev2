@@ -29,6 +29,7 @@ import { Reveal } from '../components/Reveal';
 import { AnimatedCounter } from '../components/AnimatedCounter';
 import { AiEnablerSection } from '../components/AiEnablerSection';
 import { AndroidCmsSection } from '../components/AndroidCmsSection';
+import { SyncDisplaySection } from '../components/SyncDisplaySection';
 import { TrustedClientsStrip } from '../components/TrustedClientsStrip';
 import { CMS_PORTAL_URL } from '../data/showcaseData';
 import {
@@ -593,6 +594,9 @@ export default function Home({ onZoom }) {
           </div>
         </div>
       </section>
+
+      {/* 4b. SYNC DISPLAY (3-SCREEN HOSPITAL & 4-SCREEN RETAIL) */}
+      <SyncDisplaySection onZoom={onZoom} />
 
       {/* 5. EFFORTLESS CONTENT MANAGEMENT */}
       <section id="easy-cms" className="section section-tinted">

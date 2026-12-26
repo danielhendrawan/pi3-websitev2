@@ -4,6 +4,7 @@ import { useLang } from '../context/LangContext';
 import { Reveal } from '../components/Reveal';
 import { DeviceFrame } from '../components/DeviceFrame';
 import { AndroidCmsSection } from '../components/AndroidCmsSection';
+import { SyncDisplaySection } from '../components/SyncDisplaySection';
 import { CMS_PORTAL_URL, LIFECYCLE_STEPS } from '../data/showcaseData';
 import { EASE_WORKFLOWS, LIFESTYLE } from '../data/verticalsData';
 
@@ -68,6 +69,8 @@ export default function HowItWorks({ onZoom }) {
           </div>
         </div>
       </section>
+
+      <SyncDisplaySection onZoom={onZoom} />
 
       <AndroidCmsSection onZoom={onZoom} />
 
