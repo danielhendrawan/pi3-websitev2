@@ -433,6 +433,20 @@ code, pre {
   font-weight: 600;
 }
 
+.nav-dd-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 12px;
+  text-decoration: none;
+  transition: background 0.14s ease;
+}
+
+.nav-dd-item:hover {
+  background: #f1f5f9;
+}
+
 .nav-actions {
   display: flex;
   align-items: center;

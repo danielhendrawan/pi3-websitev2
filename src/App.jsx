@@ -9,6 +9,7 @@ import Features from './pages/Features';
 import Services from './pages/Services';
 import HowItWorks from './pages/HowItWorks';
 import Solutions from './pages/Solutions';
+import IndustryDetail from './pages/IndustryDetail';
 import OSDevices from './pages/OSDevices';
 import Developers from './pages/Developers';
 import ForIT from './pages/ForIT';
@@ -39,6 +40,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home onZoom={setZoomItem} />} />
           <Route path="/solutions" element={<Solutions onZoom={setZoomItem} />} />
+          <Route path="/solutions/:slug" element={<IndustryDetail onZoom={setZoomItem} />} />
           <Route path="/how-it-works" element={<HowItWorks onZoom={setZoomItem} />} />
           <Route path="/compare" element={<Compare />} />
           <Route path="/clients" element={<Clients onZoom={setZoomItem} />} />
