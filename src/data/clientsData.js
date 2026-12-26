@@ -9,6 +9,8 @@ export const CLIENTS = [
     bg: '#fef2f2',
     orientation: 'portrait',
     img: '/client-photos/client_antara.webp',
+    logo: '/client-logos/antara.webp',
+    logoH: 34,
     sector: { en: 'Media & Public Space', id: 'Media & Ruang Publik', zh: '媒体与公共空间' },
     solution: {
       en: 'Kiosk Information & FA Advertising Engine',
@@ -35,6 +37,8 @@ export const CLIENTS = [
     bg: '#fffbeb',
     orientation: 'landscape',
     img: '/client-photos/client_sambal_bakar.webp',
+    logo: '/client-logos/sambal-bakar.webp',
+    logoH: 54,
     sector: { en: 'F&B / Culinary Chain', id: 'F&B / Kuliner', zh: '餐饮连锁' },
     solution: {
       en: 'Digital Menu Board',
@@ -61,6 +65,8 @@ export const CLIENTS = [
     bg: '#eff6ff',
     orientation: 'landscape',
     img: '/client-photos/client_uob.webp',
+    logo: '/client-logos/uob.webp',
+    logoH: 34,
     sector: { en: 'Banking & Financial', id: 'Perbankan & Keuangan', zh: '银行与金融' },
     solution: {
       en: 'Public Information Display — Kiosk, Videotron & Display',
@@ -87,6 +93,8 @@ export const CLIENTS = [
     bg: '#f0f9ff',
     orientation: 'portrait',
     img: '/client-photos/client_danone.webp',
+    logo: '/client-logos/danone.webp',
+    logoH: 44,
     sector: { en: 'Corporate / FMCG', id: 'Korporat / FMCG', zh: '企业办公 / 快消' },
     solution: {
       en: 'Public Information Display on Display',
@@ -113,6 +121,8 @@ export const CLIENTS = [
     bg: '#f0fdfa',
     orientation: 'portrait',
     img: '/client-photos/client_bni.webp',
+    logo: '/client-logos/bni.webp',
+    logoH: 36,
     sector: { en: 'Banking & Financial', id: 'Perbankan & Keuangan', zh: '银行与金融' },
     solution: {
       en: 'Public Information Display on Kiosk',

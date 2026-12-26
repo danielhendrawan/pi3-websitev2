@@ -88,6 +88,37 @@ export default function Clients({ onZoom }) {
               );
             })}
           </div>
+
+          {/* Monochrome Transparent Client Logos Bar */}
+          <div
+            style={{
+              marginTop: 32,
+              paddingTop: 28,
+              borderTop: '1px solid var(--border)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-around',
+              flexWrap: 'wrap',
+              gap: '22px 40px',
+            }}
+          >
+            {CLIENTS.map((cl) => (
+              <a
+                key={cl.id}
+                href={`#client-${cl.id}`}
+                title={cl.name}
+                style={{ display: 'inline-flex', alignItems: 'center', opacity: 0.88, transition: 'opacity 0.2s ease, transform 0.2s ease' }}
+                onMouseEnter={(e) => { e.currentTarget.style.opacity = '1'; e.currentTarget.style.transform = 'scale(1.05)'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.opacity = '0.88'; e.currentTarget.style.transform = 'scale(1)'; }}
+              >
+                <img
+                  src={cl.logo}
+                  alt={cl.name}
+                  style={{ height: cl.logoH, width: 'auto', display: 'block' }}
+                />
+              </a>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -115,12 +146,14 @@ export default function Clients({ onZoom }) {
               return (
                 <Reveal key={client.id} delay={0.04}>
                   <div
+                    id={`client-${client.id}`}
                     className="card grid-2"
                     style={{
                       padding: 'clamp(22px, 3vw, 34px)',
                       gap: 32,
                       alignItems: 'center',
                       borderTop: `3px solid ${client.color}`,
+                      scrollMarginTop: 92,
                     }}
                   >
                     {/* Photo Frame */}
@@ -180,6 +213,15 @@ export default function Clients({ onZoom }) {
                         </span>
                       </div>
 
+                      {client.logo && (
+                        <div style={{ marginBottom: 12 }}>
+                          <img
+                            src={client.logo}
+                            alt={`${client.name} logo`}
+                            style={{ height: client.logoH, width: 'auto', display: 'block' }}
+                          />
+                        </div>
+                      )}
                       <h2 style={{ fontSize: 'clamp(1.7rem, 2.6vw, 2.2rem)', fontWeight: 800, marginBottom: 8 }}>
                         {client.name}
                       </h2>
